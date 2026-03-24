@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Playwright Advanced Practice</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f5;
+margin:40px;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+button{
+padding:8px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+table{
+border-collapse: collapse;
+width:100%;
+margin-top:10px;
+}
+
+table,th,td{
+border:1px solid gray;
+padding:10px;
+}
+
+#hoverMenu{
+display:none;
+background:#ddd;
+padding:10px;
+width:200px;
+}
+
+.spinner{
+display:none;
+width:40px;
+height:40px;
+border:5px solid #ccc;
+border-top:5px solid blue;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg)}
+}
+
+.modal{
+display:none;
+position:fixed;
+top:40%;
+left:40%;
+background:white;
+padding:20px;
+border:1px solid black;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Playwright Advanced Automation Practice</h1>
+
+<!-- LOGIN VALIDATION -->
+
+<div class="section">
+
+<h2>Login Form</h2>
+
+<input id="loginUser" placeholder="username">
+
+<input id="loginPass" type="password" placeholder="password">
+
+<button onclick="login()">Login</button>
+
+<p id="loginMessage"></p>
+
+</div>
+
+
+<!-- ALERTS -->
+
+<div class="section">
+
+<h2>Alerts</h2>
+
+<button onclick="alert('Simple Alert')">Alert</button>
+
+<button onclick="confirmBox()">Confirm</button>
+
+<button onclick="promptBox()">Prompt</button>
+
+<p id="promptResult"></p>
+
+</div>
+
+
+<!-- HOVER -->
+
+<div class="section">
+
+<h2>Hover Menu</h2>
+
+<div onmouseover="showMenu()" onmouseout="hideMenu()" style="width:200px;background:#ccc;padding:10px">
+
+Hover Here
+
+<div id="hoverMenu">
+
+<p>Profile</p>
+
+<p>Settings</p>
+
+<p>Logout</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DYNAMIC ELEMENT -->
+
+<div class="section">
+
+<h2>Element Appears After 3 Seconds</h2>
+
+<button onclick="showDelayed()">Load Element</button>
+
+<p id="delayedElement" class="hidden">Loaded Successfully</p>
+
+</div>
+
+
+<!-- LOADING SPINNER -->
+
+<div class="section">
+
+<h2>Loading Spinner</h2>
+
+<button onclick="loadData()">Load Data</button>
+
+<div class="spinner" id="spinner"></div>
+
+<p id="dataResult"></p>
+
+</div>
+
+
+<!-- FILE UPLOAD -->
+
+<div class="section">
+
+<h2>File Upload</h2>
+
+<input type="file" id="fileUpload">
+
+<button onclick="uploadFile()">Upload</button>
+
+<p id="fileStatus"></p>
+
+</div>
+
+
+<!-- DRAG DROP -->
+
+<div class="section">
+
+<h2>Drag and Drop</h2>
+
+<div id="drag" draggable="true"
+style="width:100px;height:100px;background:orange"
+ondragstart="drag(event)">
+Drag
+</div>
+
+<br>
+
+<div id="drop"
+style="width:150px;height:150px;border:2px dashed black"
+ondrop="drop(event)"
+ondragover="allowDrop(event)">
+Drop Here
+</div>
+
+</div>
+
+
+<!-- SEARCH FILTER -->
+
+<div class="section">
+
+<h2>Search Users</h2>
+
+<input id="searchBox" onkeyup="searchUser()" placeholder="Search name">
+
+<ul id="userList">
+
+<li>Nagaraju</li>
+<li>John</li>
+<li>David</li>
+<li>Priya</li>
+
+</ul>
+
+</div>
+
+
+<!-- DYNAMIC TABLE -->
+
+<div class="section">
+
+<h2>Dynamic Table</h2>
+
+<input id="nameInput" placeholder="Enter name">
+
+<button onclick="addRow()">Add Row</button>
+
+<table id="userTable">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- MODAL POPUP -->
+
+<div class="section">
+
+<h2>Modal Popup</h2>
+
+<button onclick="openModal()">Open Popup</button>
+
+<div class="modal" id="modal">
+
+<p>Popup Message</p>
+
+<button onclick="closeModal()">Close</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let user=document.getElementById("loginUser").value
+
+let pass=document.getElementById("loginPass").value
+
+if(user=="admin" && pass=="1234"){
+
+document.getElementById("loginMessage").innerText="Login Success"
+
+}else{
+
+document.getElementById("loginMessage").innerText="Login Failed"
+
+}
+
+}
+
+
+function confirmBox(){
+
+confirm("Are you sure?")
+
+}
+
+
+function promptBox(){
+
+let name=prompt("Enter Name")
+
+document.getElementById("promptResult").innerText=name
+
+}
+
+
+function showMenu(){
+
+document.getElementById("hoverMenu").style.display="block"
+
+}
+
+function hideMenu(){
+
+document.getElementById("hoverMenu").style.display="none"
+
+}
+
+
+function showDelayed(){
+
+setTimeout(()=>{
+
+document.getElementById("delayedElement").style.display="block"
+
+},3000)
+
+}
+
+
+function loadData(){
+
+let spinner=document.getElementById("spinner")
+
+spinner.style.display="block"
+
+setTimeout(()=>{
+
+spinner.style.display="none"
+
+document.getElementById("dataResult").innerText="Data Loaded"
+
+},3000)
+
+}
+
+
+function uploadFile(){
+
+document.getElementById("fileStatus").innerText="File Uploaded Successfully"
+
+}
+
+
+function allowDrop(ev){
+
+ev.preventDefault()
+
+}
+
+function drag(ev){
+
+ev.dataTransfer.setData("text",ev.target.id)
+
+}
+
+function drop(ev){
+
+ev.preventDefault()
+
+let data=ev.dataTransfer.getData("text")
+
+ev.target.appendChild(document.getElementById(data))
+
+}
+
+
+function searchUser(){
+
+let input=document.getElementById("searchBox").value.toLowerCase()
+
+let users=document.querySelectorAll("#userList li")
+
+users.forEach(user=>{
+
+user.style.display=user.innerText.toLowerCase().includes(input)?"":"none"
+
+})
+
+}
+
+
+let id=1
+
+function addRow(){
+
+let name=document.getElementById("nameInput").value
+
+let table=document.getElementById("userTable")
+
+let row=table.insertRow()
+
+row.insertCell(0).innerText=id++
+
+row.insertCell(1).innerText=name
+
+}
+
+
+function openModal(){
+
+document.getElementById("modal").style.display="block"
+
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none"
+
+}
+
+</script>
+
+</body>
+
+</html>

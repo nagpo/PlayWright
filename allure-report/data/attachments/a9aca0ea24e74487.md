@@ -1,0 +1,153 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: "🎉 Free Shipping on Orders Over $50! Use Code: FREESHIP"
+      - generic [ref=e6]: "Customer Support: 1-800-LITTLEHARTS"
+    - generic [ref=e7]:
+      - link "LittleHarts Home" [ref=e8] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e9]: 🛍️
+        - generic [ref=e10]: LittleHarts
+      - generic [ref=e11]:
+        - textbox "Search products" [ref=e12]:
+          - /placeholder: Search for products, brands and more...
+        - button "Search" [ref=e13] [cursor=pointer]: 🔍
+      - generic [ref=e14]:
+        - button "Login to your account" [ref=e15] [cursor=pointer]: 👤 Login
+        - button "View wishlist" [ref=e16] [cursor=pointer]:
+          - text: ❤️ Wishlist
+          - generic [ref=e17]: "0"
+        - button "View shopping cart" [ref=e18] [cursor=pointer]:
+          - text: 🛒 Cart
+          - generic [ref=e19]: "0"
+  - navigation [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22] [cursor=pointer]: ☰ All Categories
+      - generic [ref=e23]:
+        - link "Home" [ref=e24] [cursor=pointer]:
+          - /url: "#"
+        - link "Today's Deals" [ref=e25] [cursor=pointer]:
+          - /url: "#"
+        - link "New Arrivals" [ref=e26] [cursor=pointer]:
+          - /url: "#"
+        - link "Best Sellers" [ref=e27] [cursor=pointer]:
+          - /url: "#"
+        - link "Mobiles" [ref=e28] [cursor=pointer]:
+          - /url: "#"
+        - link "Fashion" [ref=e29] [cursor=pointer]:
+          - /url: "#"
+        - link "Electronics" [ref=e30] [cursor=pointer]:
+          - /url: "#"
+        - link "Help" [ref=e31] [cursor=pointer]:
+          - /url: "#"
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e35]:
+        - generic [ref=e37]:
+          - heading "Mega Sale Coming!" [level=2] [ref=e38]
+          - paragraph [ref=e39]: Up to 70% off on all electronics. Limited time offer!
+          - link "Shop Now" [ref=e40] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e42]:
+          - heading "Fashion Week Special" [level=2] [ref=e43]
+          - paragraph [ref=e44]: Discover the latest trends in fashion
+          - link "Explore Fashion" [ref=e45] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e47]:
+          - heading "New Arrivals" [level=2] [ref=e48]
+          - paragraph [ref=e49]: Check out our latest collection
+          - link "View Collection" [ref=e50] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e52]:
+          - heading "Free Shipping" [level=2] [ref=e53]
+          - paragraph [ref=e54]: On all orders above $50
+          - link "Start Shopping" [ref=e55] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e62]:
+        - heading "Featured Products" [level=2] [ref=e63]
+        - generic [ref=e64]:
+          - complementary [ref=e65]:
+            - generic [ref=e66]:
+              - heading "Categories" [level=3] [ref=e67]
+              - generic [ref=e68] [cursor=pointer]:
+                - checkbox "Electronics" [ref=e69]
+                - generic [ref=e70]: Electronics
+              - generic [ref=e71] [cursor=pointer]:
+                - checkbox "Fashion" [ref=e72]
+                - generic [ref=e73]: Fashion
+              - generic [ref=e74] [cursor=pointer]:
+                - checkbox "Home & Living" [ref=e75]
+                - generic [ref=e76]: Home & Living
+              - generic [ref=e77] [cursor=pointer]:
+                - checkbox "Beauty" [ref=e78]
+                - generic [ref=e79]: Beauty
+              - generic [ref=e80] [cursor=pointer]:
+                - checkbox "Sports" [ref=e81]
+                - generic [ref=e82]: Sports
+              - generic [ref=e83] [cursor=pointer]:
+                - checkbox "Books" [ref=e84]
+                - generic [ref=e85]: Books
+              - generic [ref=e86] [cursor=pointer]:
+                - checkbox "Toys" [ref=e87]
+                - generic [ref=e88]: Toys
+              - generic [ref=e89] [cursor=pointer]:
+                - checkbox "Grocery" [ref=e90]
+                - generic [ref=e91]: Grocery
+            - generic [ref=e92]:
+              - heading "Price Range" [level=3] [ref=e93]
+              - generic [ref=e94]:
+                - spinbutton [ref=e95]
+                - generic [ref=e96]: to
+                - spinbutton [ref=e97]
+              - button "Apply" [ref=e98] [cursor=pointer]
+            - generic [ref=e99]:
+              - heading "Customer Rating" [level=3] [ref=e100]
+              - generic [ref=e101] [cursor=pointer]:
+                - radio "⭐⭐⭐⭐ & Above" [ref=e102]
+                - generic [ref=e103]: ⭐⭐⭐⭐ & Above
+              - generic [ref=e104] [cursor=pointer]:
+                - radio "⭐⭐⭐ & Above" [ref=e105]
+                - generic [ref=e106]: ⭐⭐⭐ & Above
+              - generic [ref=e107] [cursor=pointer]:
+                - radio "⭐⭐ & Above" [ref=e108]
+                - generic [ref=e109]: ⭐⭐ & Above
+              - generic [ref=e110] [cursor=pointer]:
+                - radio "⭐ & Above" [ref=e111]
+                - generic [ref=e112]: ⭐ & Above
+            - button "Clear All Filters" [ref=e113] [cursor=pointer]
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e116]: Showing 20 of 204 products
+              - combobox [ref=e117] [cursor=pointer]:
+                - 'option "Sort By: Relevance" [selected]'
+                - 'option "Price: Low to High"'
+                - 'option "Price: High to Low"'
+                - option "Customer Rating"
+                - option "Newest First"
+            - generic [ref=e119] [cursor=pointer]:
+              - generic [ref=e120]: BESTSELLER
+              - generic [ref=e121]:
+                - generic [ref=e122]: 🎧
+                - generic [ref=e123]:
+                  - button "Add to wishlist" [ref=e124]: 🤍
+                  - button "Quick view" [ref=e125]: 👁️
+              - generic [ref=e126]:
+                - text: Electronics
+                - heading "Wireless Bluetooth Headphones" [level=3] [ref=e127]
+                - generic [ref=e128]:
+                  - generic [ref=e129]: ★★★★☆
+                  - generic [ref=e130]: (1,535)
+                - generic [ref=e131]:
+                  - generic [ref=e132]: $97.48
+                  - generic [ref=e133]: $152.31
+                  - generic [ref=e134]: 36% off
+                - button "Add to Cart" [ref=e135]
+  - option "United States" [selected]
+  - option "Canada"
+  - option "United Kingdom"
+  - option "Australia"
+  - option "India"
+```

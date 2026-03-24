@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Master Lab</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-main); display: flex; }
+        nav { width: 250px; background: var(--card-bg); height: 100vh; position: fixed; overflow-y: auto; padding: 20px; border-right: 1px solid var(--border); }
+        nav a { display: block; padding: 10px; color: var(--text-main); text-decoration: none; border-radius: 5px; margin-bottom: 5px; font-weight: 500; }
+        nav a:hover { background: var(--primary); color: white; }
+        main { margin-left: 250px; padding: 30px; width: calc(100% - 250px); }
+        h1, h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+        .section-container { margin-bottom: 50px; }
+        .level-card { background: var(--card-bg); padding: 20px; margin-bottom: 20px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .level-badge { background: #e2e8f0; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; display: inline-block;}
+        .level-1 { background: #dcfce7; color: #166534; }
+        .level-2 { background: #fef9c3; color: #854d0e; }
+        .level-3 { background: #ffedd5; color: #9a3412; }
+        .level-4 { background: #fee2e2; color: #991b1b; }
+        .level-5 { background: #f3e8ff; color: #6b21a8; }
+        
+        /* UI Elements */
+        input, select, button { padding: 8px 12px; margin: 5px 0; border: 1px solid var(--border); border-radius: 4px; }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .hidden-element { display: none; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+        th { background: #f1f5f9; }
+        
+        /* Tooltip & Hover */
+        .tooltip-container { position: relative; display: inline-block; border-bottom: 1px dotted black; cursor: help; }
+        .tooltip-text { visibility: hidden; width: 120px; background-color: black; color: #fff; text-align: center; border-radius: 6px; padding: 5px 0; position: absolute; z-index: 1; bottom: 150%; left: 50%; margin-left: -60px; }
+        .tooltip-container:hover .tooltip-text { visibility: visible; }
+        .hover-menu { display: none; position: absolute; background: white; border: 1px solid var(--border); padding: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .hover-trigger:hover + .hover-menu, .hover-menu:hover { display: block; }
+
+        /* Modals */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .modal-content { background: white; width: 300px; margin: 100px auto; padding: 20px; border-radius: 8px; }
+
+        /* Drag & Drop */
+        #drag-source { width: 100px; height: 100px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; cursor: grab; }
+        #drop-target { width: 200px; height: 200px; border: 2px dashed var(--text-muted); display: flex; align-items: center; justify-content: center; margin-top: 10px; }
+
+        /* Infinite Scroll */
+        #infinite-scroll-container { height: 200px; overflow-y: auto; border: 1px solid var(--border); padding: 10px; }
+        .scroll-item { padding: 10px; border-bottom: 1px solid #eee; }
+
+        /* Loaders */
+        .spinner { width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Automation Lab</h2>
+    <a href="#basic-ui">Basic UI Elements</a>
+    <a href="#advanced-ui">Advanced UI</a>
+    <a href="#tables">Tables</a>
+    <a href="#search-filters">Search & Filters</a>
+    <a href="#interactions">User Interactions</a>
+    <a href="#browser-api">Browser APIs</a>
+    <a href="#date-time">Date & Time</a>
+    <a href="#frames-sec">Frames</a>
+    <a href="#advanced-auto">Advanced Automation</a>
+    <a href="#domain-ecommerce">E-Commerce</a>
+    <a href="#domain-banking">Banking</a>
+    <a href="#domain-healthcare">Healthcare</a>
+</nav>
+
+<main>
+    <h1>Test Automation Practice Master Lab</h1>
+    <p>A comprehensive environment containing ~300 locatable elements across various difficulty levels.</p>
+
+    <section id="basic-ui" class="section-container">
+        <h2>1. Basic UI Elements</h2>
+        
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Standard text inputs and buttons.</p>
+            <label for="basic-text">Username:</label>
+            <input type="text" id="basic-text" data-test="username-input" placeholder="Enter username"><br>
+            <button id="basic-btn" onclick="document.getElementById('basic-msg').innerText = 'Clicked!'">Click Me</button>
+            <span id="basic-msg"></span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <p>Checkboxes and Radio buttons.</p>
+            <input type="checkbox" id="check-terms" value="accepted"> <label for="check-terms">Accept Terms</label><br>
+            <input type="radio" id="radio-male" name="gender" value="male"> <label for="radio-male">Male</label>
+            <input type="radio" id="radio-female" name="gender" value="female"> <label for="radio-female">Female</label>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <p>Dropdowns and Multi-select.</p>
+            <select id="single-select">
+                <option value="">Select Country</option>
+                <option value="us">USA</option>
+                <option value="uk">UK</option>
+                <option value="in">India</option>
+            </select><br>
+            <select id="multi-select" multiple size="3">
+                <option value="js">JavaScript</option>
+                <option value="py">Python</option>
+                <option value="java">Java</option>
+            </select>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>Disabled elements and read-only fields.</p>
+            <input type="text" id="disabled-input" value="Cannot edit this" disabled><br>
+            <input type="text" id="readonly-input" value="Read only text" readonly><br>
+            <button id="disabled-btn" disabled>Disabled Button</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Form with native validation.</p>
+            <form id="complex-form" onsubmit="event.preventDefault(); document.getElementById('form-result').innerText='Submitted!';">
+                <input type="email" id="email-input" required placeholder="Email Address"><br>
+                <input type="password" id="password-input" required minlength="8" placeholder="Password (min 8 chars)"><br>
+                <button type="submit" id="submit-form-btn">Register</button>
+            </form>
+            <p id="form-result"></p>
+        </div>
+    </section>
+
+    <section id="advanced-ui" class="section-container">
+        <h2>2. Advanced UI Elements</h2>
+        
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Hidden elements.</p>
+            <div id="hidden-div" class="hidden-element">You found the hidden text!</div>
+            <button onclick="document.getElementById('hidden-div').classList.remove('hidden-element')">Reveal Hidden</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <p>Delayed elements.</p>
+            <button id="trigger-delay" onclick="triggerDelay()">Trigger Delay</button>
+            <div id="delay-spinner" class="spinner"></div>
+            <p id="delayed-text" style="display:none;">I appeared after 3 seconds!</p>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <p>Dynamic Buttons.</p>
+            <button id="dynamic-color-btn" onclick="this.style.backgroundColor='green'; this.innerText='Success!';">Click to Change State</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>Tooltips.</p>
+            <div class="tooltip-container" id="hover-tooltip">Hover over me
+                <span class="tooltip-text">Tooltip content here</span>
+            </div>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Hover Menus.</p>
+            <div style="position: relative;">
+                <button class="hover-trigger" id="hover-menu-btn">Hover for Menu</button>
+                <div class="hover-menu" id="dropdown-menu-content">
+                    <a href="#" id="menu-item-1">Profile</a><br>
+                    <a href="#" id="menu-item-2">Settings</a><br>
+                    <a href="#" id="menu-item-3">Logout</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tables" class="section-container">
+        <h2>3. Tables</h2>
+        
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Static Table.</p>
+            <table id="static-table">
+                <tr><th>ID</th><th>Name</th><th>Role</th></tr>
+                <tr><td>1</td><td>Alice</td><td>Admin</td></tr>
+                <tr><td>2</td><td>Bob</td><td>User</td></tr>
+            </table>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <p>Dynamic Table (Generated via JS).</p>
+            <button onclick="generateDynamicTable()" id="gen-table-btn">Generate Data</button>
+            <table id="dynamic-table">
+                <thead><tr><th>Order ID</th><th>Amount</th></tr></thead>
+                <tbody id="dynamic-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <p>Editable Table.</p>
+            <table id="editable-table">
+                <tr><th>Setting</th><th>Value (Click to edit)</th></tr>
+                <tr><td>Timeout</td><td contenteditable="true" id="edit-cell-1">5000</td></tr>
+                <tr><td>Retries</td><td contenteditable="true" id="edit-cell-2">3</td></tr>
+            </table>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>Row Selection Table.</p>
+            <table id="selection-table">
+                <tr><th>Select</th><th>Task</th></tr>
+                <tr><td><input type="checkbox" class="row-checkbox"></td><td>Write Tests</td></tr>
+                <tr><td><input type="checkbox" class="row-checkbox"></td><td>Execute Suite</td></tr>
+            </table>
+            <button id="delete-selected-btn" onclick="deleteSelectedRows()">Delete Selected</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Pagination Table.</p>
+            <table id="paginated-table">
+                <thead><tr><th>Item</th></tr></thead>
+                <tbody id="page-tbody">
+                    <tr><td>Item 1</td></tr><tr><td>Item 2</td></tr><tr><td>Item 3</td></tr>
+                </tbody>
+            </table>
+            <button onclick="paginate(1)" id="page-1-btn">1</button>
+            <button onclick="paginate(2)" id="page-2-btn">2</button>
+            <span id="page-indicator">Page 1</span>
+        </div>
+    </section>
+
+    <section id="search-filters" class="section-container">
+        <h2>4. Search & Filters</h2>
+
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Basic Search Bar.</p>
+            <input type="search" id="simple-search" placeholder="Search...">
+            <button id="simple-search-btn" onclick="document.getElementById('search-res').innerText='Searched: ' + document.getElementById('simple-search').value">Search</button>
+            <span id="search-res"></span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <p>Dynamic Search Filter.</p>
+            <input type="text" id="live-search" onkeyup="liveFilter()" placeholder="Type to filter...">
+            <ul id="filter-list">
+                <li>Apple</li><li>Banana</li><li>Cherry</li><li>Date</li><li>Elderberry</li>
+            </ul>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Combined Sort and Filter Panel.</p>
+            <select id="sort-select" onchange="sortItems()">
+                <option value="asc">A-Z</option>
+                <option value="desc">Z-A</option>
+            </select>
+            <label><input type="checkbox" id="filter-active" onchange="filterActive()"> Active Only</label>
+            <ul id="complex-list">
+                <li data-status="active">Zulu (Active)</li>
+                <li data-status="inactive">Alpha (Inactive)</li>
+                <li data-status="active">Bravo (Active)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="interactions" class="section-container">
+        <h2>5. User Interactions</h2>
+        
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Sliders.</p>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" oninput="document.getElementById('slider-val').innerText=this.value">
+            <span id="slider-val">50</span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <p>Double Click.</p>
+            <button id="dbl-click-btn" ondblclick="document.getElementById('dbl-msg').innerText='Double Clicked!'">Double Click Me</button>
+            <p id="dbl-msg"></p>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <p>Drag and Drop.</p>
+            <div id="drag-source" draggable="true">Drag Me</div>
+            <div id="drop-target">Drop Here</div>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>Modal Popups.</p>
+            <button id="open-modal-btn" onclick="document.getElementById('simple-modal').style.display='block'">Open Modal</button>
+            <div id="simple-modal" class="modal">
+                <div class="modal-content">
+                    <h3>Important Dialog</h3>
+                    <p>Do you accept the conditions?</p>
+                    <button id="modal-accept" onclick="document.getElementById('simple-modal').style.display='none'">Accept</button>
+                    <button id="modal-close" onclick="document.getElementById('simple-modal').style.display='none'">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="browser-api" class="section-container">
+        <h2>6. Browser Interactions</h2>
+
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <button id="alert-btn" onclick="alert('This is a simple alert!')">Trigger Alert</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <button id="confirm-btn" onclick="let res = confirm('Are you sure?'); document.getElementById('confirm-res').innerText = res;">Trigger Confirm</button>
+            <span id="confirm-res"></span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <button id="prompt-btn" onclick="let res = prompt('Enter your age:'); document.getElementById('prompt-res').innerText = res;">Trigger Prompt</button>
+            <span id="prompt-res"></span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>File Upload.</p>
+            <input type="file" id="file-upload" onchange="document.getElementById('file-name').innerText=this.files[0].name">
+            <span id="file-name"></span>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Simulated File Download.</p>
+            <a href="data:text/plain;charset=utf-8,Test%20Download%20Content" download="test_file.txt" id="download-link">Download File</a>
+        </div>
+    </section>
+
+    <section id="date-time" class="section-container">
+        <h2>7. Date & Time</h2>
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <input type="date" id="date-picker">
+        </div>
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <input type="time" id="time-picker">
+        </div>
+        <div class="level-card"><span class="level-badge level-3">Level 3: Medium</span>
+            <input type="datetime-local" id="datetime-picker">
+        </div>
+    </section>
+
+    <section id="frames-sec" class="section-container">
+        <h2>8. Frames</h2>
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Single Iframe.</p>
+            <iframe id="single-iframe" srcdoc="<html><body style='font-family:sans-serif;'><h3>Iframe Content</h3><button id='iframe-btn'>Iframe Button</button></body></html>" width="100%" height="100"></iframe>
+        </div>
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Nested Iframes.</p>
+            <iframe id="nested-iframe-parent" srcdoc="<html><body style='font-family:sans-serif;'>Parent Frame<br><iframe id='child-iframe' srcdoc='<html><body>Child Frame <input type=&quot;text&quot; id=&quot;nested-input&quot; placeholder=&quot;Inside child&quot;></body></html>'></iframe></body></html>" width="100%" height="150"></iframe>
+        </div>
+    </section>
+
+    <section id="advanced-auto" class="section-container">
+        <h2>9. Advanced Automation</h2>
+        
+        <div class="level-card"><span class="level-badge level-1">Level 1: Easy</span>
+            <p>Dynamic Element IDs (Changes on reload).</p>
+            <button id="dynamic-id-btn" class="dynamic-target">Find me by class or text!</button>
+            <script>document.getElementById('dynamic-id-btn').id = 'btn-' + Math.floor(Math.random() * 10000);</script>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-2">Level 2: Basic</span>
+            <p>Shadow DOM.</p>
+            <div id="shadow-host"></div>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-4">Level 4: Advanced</span>
+            <p>Element disappears after click.</p>
+            <button id="disappearing-btn" onclick="this.remove()">Click to destroy me</button>
+        </div>
+
+        <div class="level-card"><span class="level-badge level-5">Level 5: Complex</span>
+            <p>Infinite Scroll (Scroll inside box to load more).</p>
+            <div id="infinite-scroll-container">
+                <div class="scroll-item" id="item-1">Scroll Item 1</div>
+                <div class="scroll-item" id="item-2">Scroll Item 2</div>
+                <div class="scroll-item" id="item-3">Scroll Item 3</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="domain-ecommerce" class="section-container">
+        <h2>10. Domain: E-Commerce</h2>
+        <div class="level-card">
+            <h3>Product List</h3>
+            <div id="product-1" class="product-card" data-price="29.99">
+                <span>Wireless Mouse - $29.99</span> 
+                <button class="add-to-cart-btn" onclick="addToCart('Wireless Mouse', 29.99)">Add to Cart</button>
+            </div>
+            <div id="product-2" class="product-card" data-price="89.99">
+                <span>Mechanical Keyboard - $89.99</span> 
+                <button class="add-to-cart-btn" onclick="addToCart('Mechanical Keyboard', 89.99)">Add to Cart</button>
+            </div>
+            
+            <h3>Shopping Cart</h3>
+            <ul id="cart-items"></ul>
+            <strong>Total: $<span id="cart-total">0.00</span></strong>
+            <br><br>
+            <h3>Checkout</h3>
+            <input type="text" id="cc-name" placeholder="Name on Card">
+            <input type="text" id="cc-number" placeholder="Card Number (16 digits)" maxlength="16">
+            <button id="checkout-btn" onclick="document.getElementById('checkout-status').innerText='Order Placed!'">Place Order</button>
+            <p id="checkout-status"></p>
+        </div>
+    </section>
+
+    <section id="domain-banking" class="section-container">
+        <h2>11. Domain: Banking</h2>
+        <div class="level-card">
+            <h3>Login Portal</h3>
+            <input type="text" id="bank-user" placeholder="Account ID">
+            <input type="password" id="bank-pass" placeholder="PIN">
+            <button id="bank-login-btn">Secure Login</button>
+
+            <h3>Transfer Funds</h3>
+            <select id="transfer-from">
+                <option value="checking">Checking (...1234) - $5,000</option>
+                <option value="savings">Savings (...5678) - $12,000</option>
+            </select>
+            <input type="text" id="transfer-to" placeholder="Recipient Account">
+            <input type="number" id="transfer-amount" placeholder="Amount">
+            <button id="transfer-btn" onclick="document.getElementById('transfer-msg').innerText='Transfer Successful'">Transfer</button>
+            <p id="transfer-msg"></p>
+        </div>
+    </section>
+
+    <section id="domain-healthcare" class="section-container">
+        <h2>12. Domain: Healthcare</h2>
+        <div class="level-card">
+            <h3>Patient Registration</h3>
+            <input type="text" id="patient-name" placeholder="Full Name">
+            <input type="text" id="patient-insurance" placeholder="Insurance ID">
+            
+            <h3>Book Appointment</h3>
+            <select id="department-select" onchange="updateDoctors()">
+                <option value="">Select Department</option>
+                <option value="cardio">Cardiology</option>
+                <option value="neuro">Neurology</option>
+            </select>
+            <select id="doctor-select" disabled>
+                <option value="">Select Doctor</option>
+            </select>
+            <input type="date" id="appointment-date">
+            <button id="book-appointment-btn" onclick="document.getElementById('appt-status').innerText='Booked!'">Confirm Booking</button>
+            <p id="appt-status"></p>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Advanced UI - Delays
+    function triggerDelay() {
+        document.getElementById('delay-spinner').style.display = 'inline-block';
+        document.getElementById('trigger-delay').disabled = true;
+        setTimeout(() => {
+            document.getElementById('delay-spinner').style.display = 'none';
+            document.getElementById('delayed-text').style.display = 'block';
+            document.getElementById('trigger-delay').disabled = false;
+        }, 3000);
+    }
+
+    // Tables - Dynamic Gen
+    function generateDynamicTable() {
+        const tbody = document.getElementById('dynamic-tbody');
+        tbody.innerHTML = '';
+        for(let i=1; i<=3; i++) {
+            tbody.innerHTML += `<tr><td>ORD-${Math.floor(Math.random()*1000)}</td><td>$${(Math.random()*100).toFixed(2)}</td></tr>`;
+        }
+    }
+
+    // Tables - Deletion
+    function deleteSelectedRows() {
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        checkboxes.forEach(cb => {
+            if(cb.checked) { cb.closest('tr').remove(); }
+        });
+    }
+
+    // Tables - Pagination
+    const pageData = {
+        1: ['Item 1', 'Item 2', 'Item 3'],
+        2: ['Item 4', 'Item 5', 'Item 6']
+    };
+    function paginate(pageNum) {
+        const tbody = document.getElementById('page-tbody');
+        tbody.innerHTML = '';
+        pageData[pageNum].forEach(item => {
+            tbody.innerHTML += `<tr><td>${item}</td></tr>`;
+        });
+        document.getElementById('page-indicator').innerText = 'Page ' + pageNum;
+    }
+
+    // Search - Live Filter
+    function liveFilter() {
+        let input = document.getElementById('live-search').value.toLowerCase();
+        let items = document.querySelectorAll('#filter-list li');
+        items.forEach(item => {
+            item.style.display = item.innerText.toLowerCase().includes(input) ? '' : 'none';
+        });
+    }
+
+    // Search - Sort & Filter
+    function sortItems() {
+        const list = document.getElementById('complex-list');
+        const items = Array.from(list.children);
+        const order = document.getElementById('sort-select').value;
+        items.sort((a, b) => order === 'asc' ? a.innerText.localeCompare(b.innerText) : b.innerText.localeCompare(a.innerText));
+        items.forEach(item => list.appendChild(item));
+    }
+    function filterActive() {
+        const isActiveOnly = document.getElementById('filter-active').checked;
+        const items = document.querySelectorAll('#complex-list li');
+        items.forEach(item => {
+            if(isActiveOnly && item.getAttribute('data-status') !== 'active') {
+                item.style.display = 'none';
+            } else {
+                item.style.display = '';
+            }
+        });
+    }
+
+    // Drag and Drop
+    const dragSrc = document.getElementById('drag-source');
+    const dropTgt = document.getElementById('drop-target');
+    dragSrc.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', 'dragged-element'); });
+    dropTgt.addEventListener('dragover', (e) => { e.preventDefault(); dropTgt.style.borderColor = 'var(--primary)'; });
+    dropTgt.addEventListener('dragleave', () => { dropTgt.style.borderColor = 'var(--text-muted)'; });
+    dropTgt.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropTgt.style.borderColor = 'green';
+        dropTgt.innerText = 'Dropped Successfully!';
+        dropTgt.style.backgroundColor = '#dcfce7';
+    });
+
+    // Shadow DOM
+    const shadowHost = document.getElementById('shadow-host');
+    const shadowRoot = shadowHost.attachShadow({mode: 'open'});
+    shadowRoot.innerHTML = `<style>button{background:#000;color:#fff;padding:8px;border:none;cursor:pointer;}</style><button id="shadow-btn" onclick="this.innerText='Shadow Clicked'">Click inside Shadow DOM</button>`;
+
+    // Infinite Scroll
+    const scrollContainer = document.getElementById('infinite-scroll-container');
+    let scrollCount = 3;
+    scrollContainer.addEventListener('scroll', () => {
+        if(scrollContainer.scrollTop + scrollContainer.clientHeight >= scrollContainer.scrollHeight - 5) {
+            scrollCount++;
+            const newItem = document.createElement('div');
+            newItem.className = 'scroll-item';
+            newItem.id = 'item-' + scrollCount;
+            newItem.innerText = 'Scroll Item ' + scrollCount;
+            scrollContainer.appendChild(newItem);
+        }
+    });
+
+    // E-Commerce Logic
+    let cartTotal = 0;
+    function addToCart(name, price) {
+        const cart = document.getElementById('cart-items');
+        cart.innerHTML += `<li>${name} - $${price} <button onclick="this.parentElement.remove(); cartTotal-=${price}; document.getElementById('cart-total').innerText=cartTotal.toFixed(2)">X</button></li>`;
+        cartTotal += price;
+        document.getElementById('cart-total').innerText = cartTotal.toFixed(2);
+    }
+
+    // Healthcare Logic
+    const doctors = {
+        cardio: ['Dr. Heart', 'Dr. Pulse'],
+        neuro: ['Dr. Brain', 'Dr. Spine']
+    };
+    function updateDoctors() {
+        const dept = document.getElementById('department-select').value;
+        const docSelect = document.getElementById('doctor-select');
+        docSelect.innerHTML = '<option value="">Select Doctor</option>';
+        if(dept) {
+            docSelect.disabled = false;
+            doctors[dept].forEach(doc => {
+                docSelect.innerHTML += `<option value="${doc}">${doc}</option>`;
+            });
+        } else {
+            docSelect.disabled = true;
+        }
+    }
+</script>
+
+</body>
+</html>

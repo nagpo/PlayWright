@@ -1,0 +1,57 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - heading "Playwright Advanced Automation Practice" [level=1] [ref=e2]
+  - generic [ref=e3]:
+    - heading "Login Form" [level=2] [ref=e4]
+    - textbox "username" [ref=e5]: admin
+    - textbox "password" [ref=e6]
+    - button "Login" [ref=e7] [cursor=pointer]
+    - paragraph
+  - generic [ref=e8]:
+    - heading "Alerts" [level=2] [ref=e9]
+    - button "Alert" [ref=e10] [cursor=pointer]
+    - button "Confirm" [ref=e11] [cursor=pointer]
+    - button "Prompt" [ref=e12] [cursor=pointer]
+    - paragraph
+  - generic [ref=e13]:
+    - heading "Hover Menu" [level=2] [ref=e14]
+    - generic [ref=e15]: Hover Here
+  - generic [ref=e16]:
+    - heading "Element Appears After 3 Seconds" [level=2] [ref=e17]
+    - button "Load Element" [ref=e18] [cursor=pointer]
+  - generic [ref=e19]:
+    - heading "Loading Spinner" [level=2] [ref=e20]
+    - button "Load Data" [ref=e21] [cursor=pointer]
+    - paragraph
+  - generic [ref=e22]:
+    - heading "File Upload" [level=2] [ref=e23]
+    - button "Choose File" [ref=e24]
+    - button "Upload" [ref=e25] [cursor=pointer]
+    - paragraph
+  - generic [ref=e26]:
+    - heading "Drag and Drop" [level=2] [ref=e27]
+    - generic [ref=e28]: Drag
+    - generic [ref=e29]: Drop Here
+  - generic [ref=e30]:
+    - heading "Search Users" [level=2] [ref=e31]
+    - textbox "Search name" [ref=e32]
+    - list [ref=e33]:
+      - listitem [ref=e34]: Nagaraju
+      - listitem [ref=e35]: John
+      - listitem [ref=e36]: David
+      - listitem [ref=e37]: Priya
+  - generic [ref=e38]:
+    - heading "Dynamic Table" [level=2] [ref=e39]
+    - textbox "Enter name" [ref=e40]
+    - button "Add Row" [ref=e41] [cursor=pointer]
+    - table [ref=e42]:
+      - rowgroup [ref=e43]:
+        - row "ID Name" [ref=e44]:
+          - columnheader "ID" [ref=e45]
+          - columnheader "Name" [ref=e46]
+  - generic [ref=e47]:
+    - heading "Modal Popup" [level=2] [ref=e48]
+    - button "Open Popup" [ref=e49] [cursor=pointer]
+```

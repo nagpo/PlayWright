@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automation Master Lab</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.section{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:6px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+button{
+padding:8px 12px;
+cursor:pointer;
+}
+
+.card{
+border:1px solid #ccc;
+padding:10px;
+border-radius:6px;
+}
+
+.hidden{
+display:none;
+}
+
+.table{
+width:100%;
+border-collapse:collapse;
+}
+
+.table th,.table td{
+border:1px solid #ddd;
+padding:8px;
+}
+
+.product{
+border:1px solid #ccc;
+padding:10px;
+width:200px;
+margin:10px;
+display:inline-block;
+}
+
+#scrollArea{
+height:200px;
+overflow:auto;
+border:1px solid #ccc;
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Automation Master Lab (300+ Practice Elements)</h1>
+
+<!-- BASIC ELEMENTS -->
+<div class="section">
+
+<h2>Basic UI Elements</h2>
+
+<input id="text_input_1" placeholder="Enter Name">
+<input id="text_input_2" placeholder="Enter Email">
+<input id="password_1" type="password" placeholder="Password">
+
+<br><br>
+
+<label id="label_1">Accept Terms</label>
+<input id="checkbox_1" type="checkbox">
+
+<br>
+
+<input id="radio_male" type="radio" name="gender">
+<label>Male</label>
+
+<input id="radio_female" type="radio" name="gender">
+<label>Female</label>
+
+<br><br>
+
+<select id="dropdown_country">
+<option>India</option>
+<option>USA</option>
+<option>UK</option>
+<option>Germany</option>
+</select>
+
+<select id="multi_dropdown" multiple>
+<option>Java</option>
+<option>Python</option>
+<option>TypeScript</option>
+<option>JavaScript</option>
+</select>
+
+<br><br>
+
+<button id="basic_btn_1">Click Me</button>
+<a id="basic_link_1" href="#">Sample Link</a>
+
+</div>
+
+
+<!-- DYNAMIC BUTTON -->
+<div class="section">
+
+<h2>Dynamic Elements</h2>
+
+<button id="create_button">Create Dynamic Button</button>
+<div id="dynamic_container"></div>
+
+<br><br>
+
+<button id="show_hidden">Show Hidden Element</button>
+
+<div id="hidden_element" class="hidden">
+Hidden Element Appeared
+</div>
+
+<br><br>
+
+<button id="delay_button">Show After 3s</button>
+<div id="delayed_element"></div>
+
+</div>
+
+
+<!-- TABLES -->
+<div class="section">
+
+<h2>Tables</h2>
+
+<table class="table" id="static_table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Role</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>John</td>
+<td>Admin</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Mary</td>
+<td>User</td>
+</tr>
+
+</table>
+
+<br>
+
+<button id="add_row">Add Row</button>
+
+<table class="table" id="dynamic_table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- SEARCH -->
+<div class="section">
+
+<h2>Search & Filter</h2>
+
+<input id="search_bar" placeholder="Search Products">
+
+<ul id="search_results">
+<li>Phone</li>
+<li>Laptop</li>
+<li>Tablet</li>
+<li>Camera</li>
+</ul>
+
+</div>
+
+
+<!-- USER INTERACTIONS -->
+<div class="section">
+
+<h2>User Interactions</h2>
+
+<div id="drag_item" draggable="true" style="width:100px;background:lightblue;padding:10px;">
+Drag Me
+</div>
+
+<div id="drop_zone" style="width:200px;height:100px;border:2px dashed black;margin-top:10px;">
+Drop Here
+</div>
+
+<br><br>
+
+<input type="range" id="slider_1">
+
+<br><br>
+
+<button id="open_modal">Open Modal</button>
+
+<div id="modal" class="hidden">
+
+<p>Modal Popup</p>
+<button id="close_modal">Close</button>
+
+</div>
+
+</div>
+
+
+<!-- ALERTS -->
+<div class="section">
+
+<h2>Browser Interactions</h2>
+
+<button id="alert_btn">Alert</button>
+<button id="confirm_btn">Confirm</button>
+<button id="prompt_btn">Prompt</button>
+
+<br><br>
+
+<input type="file" id="file_upload">
+
+</div>
+
+
+<!-- DATE -->
+<div class="section">
+
+<h2>Date & Time</h2>
+
+<input type="date" id="date_picker">
+<input type="time" id="time_picker">
+
+</div>
+
+
+<!-- IFRAME -->
+<div class="section">
+
+<h2>IFrame Practice</h2>
+
+<iframe id="iframe_1" srcdoc="
+
+<input id='iframe_input' placeholder='Inside iframe'>
+
+<button id='iframe_button'>Submit</button>
+
+"></iframe>
+
+</div>
+
+
+<!-- INFINITE SCROLL -->
+<div class="section">
+
+<h2>Infinite Scroll</h2>
+
+<div id="scrollArea"></div>
+
+</div>
+
+
+<!-- ECOMMERCE -->
+<div class="section">
+
+<h2>E-Commerce Practice</h2>
+
+<div id="products">
+
+<div class="product">
+<img src="https://via.placeholder.com/150">
+<h4>Phone</h4>
+<button class="add_cart">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/150">
+<h4>Laptop</h4>
+<button class="add_cart">Add to Cart</button>
+</div>
+
+</div>
+
+<h3>Cart</h3>
+
+<ul id="cart"></ul>
+
+</div>
+
+
+<!-- BANKING -->
+<div class="section">
+
+<h2>Banking Practice</h2>
+
+<input id="bank_user" placeholder="Username">
+<input id="bank_pass" type="password" placeholder="Password">
+
+<button id="bank_login">Login</button>
+
+<br><br>
+
+<h3>Transfer Money</h3>
+
+<input id="from_acc" placeholder="From Account">
+<input id="to_acc" placeholder="To Account">
+<input id="amount" placeholder="Amount">
+
+<button id="transfer_btn">Transfer</button>
+
+</div>
+
+
+<!-- HEALTHCARE -->
+<div class="section">
+
+<h2>Healthcare Practice</h2>
+
+<input id="patient_name" placeholder="Patient Name">
+
+<select id="doctor_select">
+<option>Dr Smith</option>
+<option>Dr John</option>
+<option>Dr Adams</option>
+</select>
+
+<input id="appointment_date" type="date">
+
+<button id="book_btn">Book Appointment</button>
+
+</div>
+
+
+<script>
+
+// dynamic button
+
+document.getElementById("create_button").onclick=function(){
+
+let btn=document.createElement("button")
+
+btn.innerText="Dynamic Button"
+
+btn.id="dynamic_"+Math.floor(Math.random()*1000)
+
+document.getElementById("dynamic_container").appendChild(btn)
+
+}
+
+
+// hidden element
+
+document.getElementById("show_hidden").onclick=function(){
+
+document.getElementById("hidden_element").style.display="block"
+
+}
+
+
+// delayed element
+
+document.getElementById("delay_button").onclick=function(){
+
+setTimeout(function(){
+
+document.getElementById("delayed_element").innerText="Loaded After Delay"
+
+},3000)
+
+}
+
+
+// dynamic table
+
+let id=1
+
+document.getElementById("add_row").onclick=function(){
+
+let table=document.getElementById("dynamic_table")
+
+let row=table.insertRow()
+
+row.insertCell(0).innerText=id++
+
+row.insertCell(1).innerText="User "+id
+
+}
+
+
+// search filter
+
+document.getElementById("search_bar").onkeyup=function(){
+
+let filter=this.value.toLowerCase()
+
+let items=document.querySelectorAll("#search_results li")
+
+items.forEach(function(item){
+
+item.style.display=item.innerText.toLowerCase().includes(filter)?"":"none"
+
+})
+
+}
+
+
+// modal
+
+document.getElementById("open_modal").onclick=function(){
+
+document.getElementById("modal").style.display="block"
+
+}
+
+document.getElementById("close_modal").onclick=function(){
+
+document.getElementById("modal").style.display="none"
+
+}
+
+
+// alerts
+
+document.getElementById("alert_btn").onclick=function(){
+
+alert("Automation Alert")
+
+}
+
+document.getElementById("confirm_btn").onclick=function(){
+
+confirm("Automation Confirm")
+
+}
+
+document.getElementById("prompt_btn").onclick=function(){
+
+prompt("Enter value")
+
+}
+
+
+// infinite scroll
+
+let scrollArea=document.getElementById("scrollArea")
+
+for(let i=1;i<=30;i++){
+
+let div=document.createElement("div")
+
+div.innerText="Item "+i
+
+scrollArea.appendChild(div)
+
+}
+
+
+// ecommerce
+
+let cart=document.getElementById("cart")
+
+document.querySelectorAll(".add_cart").forEach(btn=>{
+
+btn.onclick=function(){
+
+let item=document.createElement("li")
+
+item.innerText=this.parentElement.querySelector("h4").innerText
+
+cart.appendChild(item)
+
+}
+
+})
+
+
+// drag drop
+
+let drag=document.getElementById("drag_item")
+
+let drop=document.getElementById("drop_zone")
+
+drag.addEventListener("dragstart",e=>{
+
+e.dataTransfer.setData("text","drag")
+
+})
+
+drop.addEventListener("dragover",e=>e.preventDefault())
+
+drop.addEventListener("drop",function(){
+
+drop.innerText="Dropped"
+
+})
+
+</script>
+
+</body>
+</html>

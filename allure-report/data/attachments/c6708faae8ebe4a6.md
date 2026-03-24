@@ -1,0 +1,644 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - button "Guide" [ref=e9] [cursor=pointer]:
+          - generic [ref=e12]:
+            - img
+        - generic [ref=e13]:
+          - link "YouTube Home" [ref=e14] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e19]:
+              - img
+          - generic [ref=e20]: IN
+        - button "Skip navigation" [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]: Skip navigation
+      - search [ref=e30]:
+        - generic [ref=e31]:
+          - combobox "Search" [expanded] [ref=e34]
+          - button "Search" [ref=e35] [cursor=pointer]:
+            - generic [ref=e38]:
+              - img
+      - generic [ref=e40]:
+        - button "Settings" [ref=e45] [cursor=pointer]:
+          - generic [ref=e48]:
+            - img
+        - link "Sign in" [ref=e51] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fwatch%253Fv%253D4mJXRJG7EC0%2526feature%253Dyoutu.be&hl=en&ec=65620
+          - generic [ref=e55]:
+            - img
+          - generic [ref=e56]: Sign in
+  - main [ref=e61]:
+    - generic [ref=e62]:
+      - generic [ref=e64]:
+        - complementary [ref=e71]:
+          - generic "YouTube Video Player" [active] [ref=e74]:
+            - generic [ref=e77]:
+              - generic "Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs 12 minutes, 24 seconds" [ref=e78]:
+                - generic [ref=e79]: Up next in 8
+                - link "12 minutes, 24 seconds Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs LalaBaby - Learn and Have Fun" [ref=e80] [cursor=pointer]:
+                  - /url: https://www.youtube.com/watch?v=Jyb7_F7o-R0
+                  - generic "12 minutes, 24 seconds" [ref=e82]: 12:24
+                  - generic [ref=e83]:
+                    - generic [ref=e84]: Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs
+                    - generic [ref=e85]: LalaBaby - Learn and Have Fun
+              - generic [ref=e87]:
+                - button "Cancel autoplay" [ref=e88] [cursor=pointer]: Cancel
+                - button "Play next video" [ref=e89] [cursor=pointer]: Play Now
+            - generic [ref=e90]:
+              - generic [ref=e91] [cursor=pointer]:
+                - slider "Seek slider" [ref=e92]
+                - generic:
+                  - generic:
+                    - generic:
+                      - slider "Click or scroll the panel for the precise seeking."
+              - generic [ref=e103]:
+                - generic [ref=e104]:
+                  - button "Pause (k)" [ref=e105] [cursor=pointer]:
+                    - img
+                  - generic [ref=e106]:
+                    - button "Mute (m)" [ref=e108] [cursor=pointer]:
+                      - img
+                    - slider "Volume"
+                  - button "0 Minutes 25 Seconds of 0 Minutes 25 Seconds" [ref=e112] [cursor=pointer]: 0:25 / 0:25
+                - generic [ref=e113]:
+                  - generic [ref=e114]:
+                    - button "Autoplay is on" [ref=e115] [cursor=pointer]
+                    - button "Subtitles/closed captions unavailable" [ref=e118] [cursor=pointer]:
+                      - generic [ref=e119]:
+                        - img
+                    - button "Settings" [ref=e120] [cursor=pointer]:
+                      - img
+                  - generic [ref=e121]:
+                    - button "Theater mode (t)" [ref=e122] [cursor=pointer]:
+                      - img
+                    - button "Full screen (f)" [ref=e123] [cursor=pointer]:
+                      - img
+        - generic [ref=e124]:
+          - generic [ref=e126]:
+            - heading "A to E Animals | Learn Alphabets with Animals 🐶🦁" [level=1] [ref=e128]
+            - generic [ref=e129]:
+              - generic [ref=e130]:
+                - generic [ref=e131]:
+                  - link [ref=e132] [cursor=pointer]:
+                    - /url: /@PlayLearn_ABC
+                  - generic [ref=e134]:
+                    - generic "Play & Learn ABC" [ref=e138]:
+                      - link "Play & Learn ABC" [ref=e139] [cursor=pointer]:
+                        - /url: /@PlayLearn_ABC
+                    - generic "5 subscribers" [ref=e140]
+                - generic [ref=e144]:
+                  - button "Subscribe to Play & Learn ABC." [ref=e146] [cursor=pointer]:
+                    - generic [ref=e147]: Subscribe
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img
+                    - generic:
+                      - img
+              - generic [ref=e154]:
+                - generic [ref=e155]:
+                  - generic [ref=e159]:
+                    - button "like this video along with 1 other person" [ref=e163] [cursor=pointer]:
+                      - generic [ref=e167]:
+                        - img
+                      - generic [ref=e168]: "1"
+                    - button "Dislike this video" [ref=e175] [cursor=pointer]:
+                      - generic [ref=e179]:
+                        - img
+                  - button "Share" [ref=e185] [cursor=pointer]:
+                    - generic [ref=e189]:
+                      - img
+                    - generic [ref=e190]: Share
+                - generic [ref=e194]:
+                  - button "Save to playlist" [ref=e197] [cursor=pointer]:
+                    - generic [ref=e201]:
+                      - img
+                    - generic [ref=e202]: Save
+                  - generic [ref=e207]:
+                    - button "Download" [ref=e209] [cursor=pointer]:
+                      - generic [ref=e213]:
+                        - img
+                      - generic [ref=e214]: Download
+                    - tooltip "tooltip"
+                - button "More actions" [ref=e219] [cursor=pointer]:
+                  - generic [ref=e223]:
+                    - img
+            - generic [ref=e227]:
+              - generic [ref=e229] [cursor=pointer]:
+                - generic [ref=e230]:
+                  - generic [ref=e232]:
+                    - text: 8 views 1 month ago
+                    - link "#AnimalsForKids" [ref=e233]:
+                      - /url: /hashtag/animalsforkids
+                    - link "#AlphabetLearning" [ref=e234]:
+                      - /url: /hashtag/alphabetlearning
+                    - link "#AnimalNames" [ref=e235]:
+                      - /url: /hashtag/animalnames
+                  - tooltip "tooltip"
+                - generic [ref=e236]:
+                  - generic [ref=e237]:
+                    - generic [ref=e240]:
+                      - text: A to E Animals | Learn Alphabets with Animals 🐘🐯🦅
+                      - link "#AToE" [ref=e242]:
+                        - /url: /hashtag/atoe
+                    - generic: …
+                  - button "...more" [ref=e243]
+              - generic [ref=e245] [cursor=pointer]:
+                - heading "Choices for families" [level=2] [ref=e249]
+                - generic "Choices for families" [ref=e252]:
+                  - generic [ref=e253]:
+                    - generic [ref=e254]: Explore simpler, safer experiences for kids and families
+                    - link "Learn more" [ref=e256]:
+                      - /url: https://www.youtube.com/myfamily/#mf-compare
+                      - generic [ref=e257]: Learn more
+          - text: •
+          - generic [ref=e265]:
+            - text: Comments are turned off.
+            - link "Learn more" [ref=e266] [cursor=pointer]:
+              - /url: https://support.google.com/youtube/answer/9706180?hl=en
+      - generic [ref=e271]:
+        - generic [ref=e272]:
+          - generic [ref=e273]:
+            - generic [ref=e277]:
+              - img
+            - heading "Shorts" [level=2] [ref=e279]:
+              - generic [ref=e281]: Shorts
+          - generic [ref=e283]:
+            - generic [ref=e286]:
+              - generic [ref=e288]:
+                - link [ref=e289] [cursor=pointer]:
+                  - /url: /shorts/LC78ZkSLO08
+                - generic [ref=e293] [cursor=pointer]:
+                  - 'link "Learning colours is much fun #toddlers #activities #colors" [ref=e294]':
+                    - /url: /shorts/LC78ZkSLO08
+                  - generic [ref=e295]: 90 views
+                - button "More actions" [ref=e297] [cursor=pointer]:
+                  - generic [ref=e301]:
+                    - img
+              - generic [ref=e306]:
+                - link [ref=e307] [cursor=pointer]:
+                  - /url: /shorts/zGrN9Ij8DqQ
+                - generic [ref=e311] [cursor=pointer]:
+                  - link "Learn ABC for kids" [ref=e312]:
+                    - /url: /shorts/zGrN9Ij8DqQ
+                  - generic [ref=e313]: 13 views
+                - button "More actions" [ref=e315] [cursor=pointer]:
+                  - generic [ref=e319]:
+                    - img
+              - generic [ref=e324]:
+                - link [ref=e325] [cursor=pointer]:
+                  - /url: /shorts/e2RcGri2O0Y
+                - generic [ref=e329] [cursor=pointer]:
+                  - 'link "B for Ball ⚽ #kids #alphabetsong #telugualphabets #lettersoundssongforkids" [ref=e330]':
+                    - /url: /shorts/e2RcGri2O0Y
+                  - generic [ref=e331]: 7 views
+                - button "More actions" [ref=e333] [cursor=pointer]:
+                  - generic [ref=e337]:
+                    - img
+              - generic [ref=e342]:
+                - link [ref=e343] [cursor=pointer]:
+                  - /url: /shorts/6w6lmg3ZOrQ
+                - generic [ref=e347] [cursor=pointer]:
+                  - link "LKG students tell a story l story time 🤗 l Admission open l 2026-27" [ref=e348]:
+                    - /url: /shorts/6w6lmg3ZOrQ
+                  - generic [ref=e349]: 136 views
+                - button "More actions" [ref=e351] [cursor=pointer]:
+                  - generic [ref=e355]:
+                    - img
+              - generic [ref=e360]:
+                - link [ref=e361] [cursor=pointer]:
+                  - /url: /shorts/q0cAm_b9yQA
+                - generic [ref=e365] [cursor=pointer]:
+                  - 'link "Big Guy Sponge Bob #spongebob #fun #dance #kidsdance #dancevideo we don’t own rights to music" [ref=e366]':
+                    - /url: /shorts/q0cAm_b9yQA
+                  - generic [ref=e367]: 492 views
+                - button "More actions" [ref=e369] [cursor=pointer]:
+                  - generic [ref=e373]:
+                    - img
+              - generic [ref=e378]:
+                - link [ref=e379] [cursor=pointer]:
+                  - /url: /shorts/IxMIGunTkXI
+                - generic [ref=e383] [cursor=pointer]:
+                  - 'link "Brother Goals: Swing Time!" [ref=e384]':
+                    - /url: /shorts/IxMIGunTkXI
+                  - generic [ref=e385]: 441 views
+                - button "More actions" [ref=e387] [cursor=pointer]:
+                  - generic [ref=e391]:
+                    - img
+            - button "Next" [ref=e397] [cursor=pointer]:
+              - generic [ref=e401]:
+                - img
+        - generic [ref=e406] [cursor=pointer]:
+          - link [ref=e407]:
+            - /url: /watch?v=hXzdudWYnMc
+            - generic [ref=e414]: 10:35
+          - generic [ref=e416]:
+            - generic [ref=e417]:
+              - heading "1 से 100 तक गिनती सीखें 🧠 | Counting 1 to 100 | Numbers for Kids | One Two Three 123 10 minutes, 35 seconds" [level=3] [ref=e418]:
+                - link "1 से 100 तक गिनती सीखें 🧠 | Counting 1 to 100 | Numbers for Kids | One Two Three 123 10 minutes, 35 seconds" [ref=e419]:
+                  - /url: /watch?v=hXzdudWYnMc
+                  - text: 1 से 100 तक गिनती सीखें 🧠 | Counting 1 to 100 | Numbers for Kids | One Two Three 123
+              - generic [ref=e421]:
+                - generic [ref=e423]: Drawing Class for Kids 😇
+                - generic [ref=e424]:
+                  - generic [ref=e425]: 40 views
+                  - generic [ref=e426]: •
+                  - generic [ref=e427]: 3 hours ago
+                - generic [ref=e432]: New
+            - button "More actions" [ref=e435]:
+              - generic [ref=e439]:
+                - img
+        - generic [ref=e444] [cursor=pointer]:
+          - link [ref=e445]:
+            - /url: /watch?v=bJp-7dfb1ZU&list=RDbJp-7dfb1ZU&start_radio=1&pp=oAcB
+            - generic [ref=e451]:
+              - generic [ref=e454]:
+                - img
+              - generic [ref=e455]: 44:44
+          - generic [ref=e457]:
+            - generic [ref=e458]:
+              - heading "Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes 44 minutes" [level=3] [ref=e459]:
+                - link "Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes 44 minutes" [ref=e460]:
+                  - /url: /watch?v=bJp-7dfb1ZU&list=RDbJp-7dfb1ZU&start_radio=1&pp=oAcB
+                  - text: Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes
+              - generic [ref=e462]:
+                - generic [ref=e464]: Marvelous KIDS
+                - generic [ref=e465]:
+                  - generic [ref=e466]: 1.7K views
+                  - generic [ref=e467]: •
+                  - generic [ref=e468]: Streamed 18 hours ago
+                - generic [ref=e473]: New
+            - button "More actions" [ref=e476]:
+              - generic [ref=e480]:
+                - img
+        - generic [ref=e485] [cursor=pointer]:
+          - link [ref=e486]:
+            - /url: /watch?v=pHo7cNjEFyk
+            - generic [ref=e493]: 13:58
+          - generic [ref=e495]:
+            - generic [ref=e496]:
+              - heading "Phonics Song 2 with TWO Words in 3D - A For Apple🍎🍏- ABC Alphabet Songs with Sounds for Children's 13 minutes, 58 seconds" [level=3] [ref=e497]:
+                - link "Phonics Song 2 with TWO Words in 3D - A For Apple🍎🍏- ABC Alphabet Songs with Sounds for Children's 13 minutes, 58 seconds" [ref=e498]:
+                  - /url: /watch?v=pHo7cNjEFyk
+                  - text: Phonics Song 2 with TWO Words in 3D - A For Apple🍎🍏- ABC Alphabet Songs with Sounds for Children's
+              - generic [ref=e500]:
+                - generic [ref=e502]: Jyo Kids Classes
+                - generic [ref=e503]:
+                  - generic [ref=e504]: 395 views
+                  - generic [ref=e505]: •
+                  - generic [ref=e506]: 7 hours ago
+                - generic [ref=e511]: New
+            - button "More actions" [ref=e514]:
+              - generic [ref=e518]:
+                - img
+        - generic [ref=e523] [cursor=pointer]:
+          - link [ref=e524]:
+            - /url: /watch?v=zTmgj-AnMMU
+            - generic [ref=e531]: 32:42
+          - generic [ref=e533]:
+            - generic [ref=e534]:
+              - heading "Homeschool Videos For Kindergarten | Homeschool Videos Preschool Elmo Sesame Street Toddlers ep. 52 32 minutes" [level=3] [ref=e535]:
+                - link "Homeschool Videos For Kindergarten | Homeschool Videos Preschool Elmo Sesame Street Toddlers ep. 52 32 minutes" [ref=e536]:
+                  - /url: /watch?v=zTmgj-AnMMU
+                  - text: Homeschool Videos For Kindergarten | Homeschool Videos Preschool Elmo Sesame Street Toddlers ep. 52
+              - generic [ref=e538]:
+                - generic [ref=e540]: "Smarts Only: Songs, Rhymes, Quizes & Math With Z&S"
+                - generic [ref=e541]:
+                  - generic [ref=e542]: 248 views
+                  - generic [ref=e543]: •
+                  - generic [ref=e544]: 5 hours ago
+                - generic [ref=e549]: New
+            - button "More actions" [ref=e552]:
+              - generic [ref=e556]:
+                - img
+        - generic [ref=e561] [cursor=pointer]:
+          - link [ref=e562]:
+            - /url: /watch?v=gmO8j32iI_M
+            - generic [ref=e569]: 1:56
+          - generic [ref=e571]:
+            - generic [ref=e572]:
+              - heading "Learn ABC |Alphabet song Phonics Animals. 1 minute, 56 seconds" [level=3] [ref=e573]:
+                - link "Learn ABC |Alphabet song Phonics Animals. 1 minute, 56 seconds" [ref=e574]:
+                  - /url: /watch?v=gmO8j32iI_M
+                  - text: Learn ABC |Alphabet song Phonics Animals.
+              - generic [ref=e576]:
+                - generic [ref=e578]: Play & Learn ABC
+                - generic [ref=e579]:
+                  - generic [ref=e580]: 35 views
+                  - generic [ref=e581]: •
+                  - generic [ref=e582]: 2 months ago
+            - button "More actions" [ref=e585]:
+              - generic [ref=e589]:
+                - img
+        - generic [ref=e594] [cursor=pointer]:
+          - link [ref=e595]:
+            - /url: /watch?v=IsQHposHOBo
+            - generic [ref=e602]: 26:41
+          - generic [ref=e604]:
+            - generic [ref=e605]:
+              - 'heading "A for Apple B for Ball | Alphabets phonics song for toddlers |one two three numbers| #kidsvideo 58 26 minutes" [level=3] [ref=e606]':
+                - 'link "A for Apple B for Ball | Alphabets phonics song for toddlers |one two three numbers| #kidsvideo 58 26 minutes" [ref=e607]':
+                  - /url: /watch?v=IsQHposHOBo
+                  - text: "A for Apple B for Ball | Alphabets phonics song for toddlers |one two three numbers| #kidsvideo 58"
+              - generic [ref=e609]:
+                - generic [ref=e611]: jabbu's atrocities
+                - generic [ref=e612]:
+                  - generic [ref=e613]: 202 views
+                  - generic [ref=e614]: •
+                  - generic [ref=e615]: 3 hours ago
+                - generic [ref=e620]: New
+            - button "More actions" [ref=e623]:
+              - generic [ref=e627]:
+                - img
+        - generic [ref=e632] [cursor=pointer]:
+          - link [ref=e633]:
+            - /url: /watch?v=2FeWNhEaXqI
+            - generic [ref=e640]: 23:53
+          - generic [ref=e642]:
+            - generic [ref=e643]:
+              - heading "Shapes Activity | Learn Shapes, Numbers & Counting 1 to 10 | Educational Video for Toddlers 23 minutes" [level=3] [ref=e644]:
+                - link "Shapes Activity | Learn Shapes, Numbers & Counting 1 to 10 | Educational Video for Toddlers 23 minutes" [ref=e645]:
+                  - /url: /watch?v=2FeWNhEaXqI
+                  - text: Shapes Activity | Learn Shapes, Numbers & Counting 1 to 10 | Educational Video for Toddlers
+              - generic [ref=e647]:
+                - generic [ref=e649]: Clever Little Thinkers
+                - generic [ref=e650]:
+                  - generic [ref=e651]: 1.9K views
+                  - generic [ref=e652]: •
+                  - generic [ref=e653]: 6 hours ago
+                - generic [ref=e658]: New
+            - button "More actions" [ref=e661]:
+              - generic [ref=e665]:
+                - img
+        - generic [ref=e670] [cursor=pointer]:
+          - link [ref=e671]:
+            - /url: /watch?v=Tv6zWyuZTsQ
+            - generic [ref=e678]: 1:58
+          - generic [ref=e680]:
+            - generic [ref=e681]:
+              - heading "Learn ABC | Alphabet Song 1 minute, 58 seconds" [level=3] [ref=e682]:
+                - link "Learn ABC | Alphabet Song 1 minute, 58 seconds" [ref=e683]:
+                  - /url: /watch?v=Tv6zWyuZTsQ
+                  - text: Learn ABC | Alphabet Song
+              - generic [ref=e685]:
+                - generic [ref=e687]: Play & Learn ABC
+                - generic [ref=e688]:
+                  - generic [ref=e689]: 183 views
+                  - generic [ref=e690]: •
+                  - generic [ref=e691]: 2 months ago
+            - button "More actions" [ref=e694]:
+              - generic [ref=e698]:
+                - img
+        - generic [ref=e703] [cursor=pointer]:
+          - link [ref=e704]:
+            - /url: /watch?v=iyUfAg7Uxzc
+            - generic [ref=e711]: 40:25
+          - generic [ref=e713]:
+            - generic [ref=e714]:
+              - heading "Toddler Learning 40-Minute Five Little Ducks | Counting Numbers & Early Learning Songs for Preschool 40 minutes" [level=3] [ref=e715]:
+                - link "Toddler Learning 40-Minute Five Little Ducks | Counting Numbers & Early Learning Songs for Preschool 40 minutes" [ref=e716]:
+                  - /url: /watch?v=iyUfAg7Uxzc
+                  - text: Toddler Learning 40-Minute Five Little Ducks | Counting Numbers & Early Learning Songs for Preschool
+              - generic [ref=e718]:
+                - generic [ref=e720]: Cocomo Studio - Nursery Rhymes
+                - generic [ref=e721]:
+                  - generic [ref=e722]: 2.3K views
+                  - generic [ref=e723]: •
+                  - generic [ref=e724]: 11 hours ago
+                - generic [ref=e729]: New
+            - button "More actions" [ref=e732]:
+              - generic [ref=e736]:
+                - img
+        - generic [ref=e741] [cursor=pointer]:
+          - link [ref=e742]:
+            - /url: /watch?v=Jyb7_F7o-R0&list=RDJyb7_F7o-R0&start_radio=1&pp=oAcB
+            - generic [ref=e748]:
+              - generic [ref=e751]:
+                - img
+              - generic [ref=e752]: 12:24
+          - generic [ref=e754]:
+            - generic [ref=e755]:
+              - heading "Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs 12 minutes, 24 seconds" [level=3] [ref=e756]:
+                - link "Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs 12 minutes, 24 seconds" [ref=e757]:
+                  - /url: /watch?v=Jyb7_F7o-R0&list=RDJyb7_F7o-R0&start_radio=1&pp=oAcB
+                  - text: Learn to Count! Ten in the Bed | Lalafun Nursery Rhymes & Kids Songs
+              - generic [ref=e759]:
+                - generic [ref=e761]: LalaBaby - Learn and Have Fun
+                - generic [ref=e762]:
+                  - generic [ref=e763]: 62K views
+                  - generic [ref=e764]: •
+                  - generic [ref=e765]: 3 days ago
+                - generic [ref=e770]: New
+            - button "More actions" [ref=e773]:
+              - generic [ref=e777]:
+                - img
+        - generic [ref=e782] [cursor=pointer]:
+          - link [ref=e783]:
+            - /url: /watch?v=kAhL2HkwmzA
+            - generic [ref=e790]: 11:52
+          - generic [ref=e792]:
+            - generic [ref=e793]:
+              - heading "ABC and 123 for Kids | Learn Alphabets A to Z and Counting 1 to 10 | Preschool Learning Video 11 minutes, 52 seconds" [level=3] [ref=e794]:
+                - link "ABC and 123 for Kids | Learn Alphabets A to Z and Counting 1 to 10 | Preschool Learning Video 11 minutes, 52 seconds" [ref=e795]:
+                  - /url: /watch?v=kAhL2HkwmzA
+                  - text: ABC and 123 for Kids | Learn Alphabets A to Z and Counting 1 to 10 | Preschool Learning Video
+              - generic [ref=e797]:
+                - generic [ref=e799]: AR kids study class
+                - generic [ref=e800]:
+                  - generic [ref=e801]: 429 views
+                  - generic [ref=e802]: •
+                  - generic [ref=e803]: 7 hours ago
+                - generic [ref=e808]: New
+            - button "More actions" [ref=e811]:
+              - generic [ref=e815]:
+                - img
+        - generic [ref=e820] [cursor=pointer]:
+          - link [ref=e821]:
+            - /url: /watch?v=DyRk-EGRKCE&list=RDDyRk-EGRKCE&start_radio=1&pp=oAcB
+            - generic [ref=e827]:
+              - generic [ref=e830]:
+                - img
+              - generic [ref=e831]: 4:13
+          - generic [ref=e833]:
+            - generic [ref=e834]:
+              - heading "Fruit ABC Song for Toddler | Fruit Alphabet Song for Children | Phonics for Kids | Alphabet Letters 4 minutes, 13 seconds" [level=3] [ref=e835]:
+                - link "Fruit ABC Song for Toddler | Fruit Alphabet Song for Children | Phonics for Kids | Alphabet Letters 4 minutes, 13 seconds" [ref=e836]:
+                  - /url: /watch?v=DyRk-EGRKCE&list=RDDyRk-EGRKCE&start_radio=1&pp=oAcB
+                  - text: Fruit ABC Song for Toddler | Fruit Alphabet Song for Children | Phonics for Kids | Alphabet Letters
+              - generic [ref=e838]:
+                - generic [ref=e840]: Kids ABCD School
+                - generic [ref=e841]:
+                  - generic [ref=e842]: 368 views
+                  - generic [ref=e843]: •
+                  - generic [ref=e844]: 2 hours ago
+                - generic [ref=e849]: New
+            - button "More actions" [ref=e852]:
+              - generic [ref=e856]:
+                - img
+        - generic [ref=e861] [cursor=pointer]:
+          - link [ref=e862]:
+            - /url: /watch?v=9Qk1K11zbvU&pp=0gcJCcUKAYcqIYzv
+            - generic [ref=e869]: 4:26
+          - generic [ref=e871]:
+            - generic [ref=e872]:
+              - heading "Phonics Song 2 with TWO Words in 3D - A For Airplane - ABC Alphabet Songs & Sounds for Children 4 minutes, 26 seconds" [level=3] [ref=e873]:
+                - link "Phonics Song 2 with TWO Words in 3D - A For Airplane - ABC Alphabet Songs & Sounds for Children 4 minutes, 26 seconds" [ref=e874]:
+                  - /url: /watch?v=9Qk1K11zbvU&pp=0gcJCcUKAYcqIYzv
+                  - text: Phonics Song 2 with TWO Words in 3D - A For Airplane - ABC Alphabet Songs & Sounds for Children
+              - generic [ref=e876]:
+                - generic [ref=e878]: Kids ABCD Study
+                - generic [ref=e879]:
+                  - generic [ref=e880]: 347 views
+                  - generic [ref=e881]: •
+                  - generic [ref=e882]: 4 hours ago
+                - generic [ref=e887]: New
+            - button "More actions" [ref=e890]:
+              - generic [ref=e894]:
+                - img
+        - generic [ref=e899] [cursor=pointer]:
+          - link [ref=e900]:
+            - /url: /watch?v=1RNm5gj7dV8&list=RD1RNm5gj7dV8&start_radio=1&pp=oAcB
+            - generic [ref=e906]:
+              - generic [ref=e909]:
+                - img
+              - generic [ref=e910]: 42:34
+          - generic [ref=e912]:
+            - generic [ref=e913]:
+              - heading "Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes 42 minutes" [level=3] [ref=e914]:
+                - link "Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes 42 minutes" [ref=e915]:
+                  - /url: /watch?v=1RNm5gj7dV8&list=RD1RNm5gj7dV8&start_radio=1&pp=oAcB
+                  - text: Baby Shark Doo Doo - Old Macdonald had a farm - Itsy Bitsy Spider - Nursery rhymes
+              - generic [ref=e917]:
+                - generic [ref=e919]: Marvelous KIDS
+                - generic [ref=e920]:
+                  - generic [ref=e921]: 257 views
+                  - generic [ref=e922]: •
+                  - generic [ref=e923]: Streamed 17 hours ago
+                - generic [ref=e928]: New
+            - button "More actions" [ref=e931]:
+              - generic [ref=e935]:
+                - img
+        - generic [ref=e940] [cursor=pointer]:
+          - link [ref=e941]:
+            - /url: /watch?v=T0AV9HJdb0M
+            - generic [ref=e948]: 4:10
+          - generic [ref=e950]:
+            - generic [ref=e951]:
+              - heading "30 Fruits Name in English | Kids Vocabulary Learning|30 फलों के नाम |kids learning video 4 minutes, 10 seconds" [level=3] [ref=e952]:
+                - link "30 Fruits Name in English | Kids Vocabulary Learning|30 फलों के नाम |kids learning video 4 minutes, 10 seconds" [ref=e953]:
+                  - /url: /watch?v=T0AV9HJdb0M
+                  - text: 30 Fruits Name in English | Kids Vocabulary Learning|30 फलों के नाम |kids learning video
+              - generic [ref=e955]:
+                - generic [ref=e957]: Kittu Study Class Hindi
+                - generic [ref=e958]:
+                  - generic [ref=e959]: 571 views
+                  - generic [ref=e960]: •
+                  - generic [ref=e961]: 6 hours ago
+                - generic [ref=e966]: New
+            - button "More actions" [ref=e969]:
+              - generic [ref=e973]:
+                - img
+        - generic [ref=e978] [cursor=pointer]:
+          - link [ref=e979]:
+            - /url: /watch?v=CzwnLYxzgQM
+            - generic [ref=e986]: 26:02
+          - generic [ref=e988]:
+            - generic [ref=e989]:
+              - heading "🌟 Bright Alphabet & Colors | Easy Learning for Little Learners| WonderABC World 26 minutes" [level=3] [ref=e990]:
+                - link "🌟 Bright Alphabet & Colors | Easy Learning for Little Learners| WonderABC World 26 minutes" [ref=e991]:
+                  - /url: /watch?v=CzwnLYxzgQM
+                  - text: 🌟 Bright Alphabet & Colors | Easy Learning for Little Learners| WonderABC World
+              - generic [ref=e993]:
+                - generic [ref=e995]: WonderABC World
+                - generic [ref=e996]:
+                  - generic [ref=e997]: 125 views
+                  - generic [ref=e998]: •
+                  - generic [ref=e999]: 1 hour ago
+                - generic [ref=e1004]: New
+            - button "More actions" [ref=e1007]:
+              - generic [ref=e1011]:
+                - img
+        - generic [ref=e1016] [cursor=pointer]:
+          - link [ref=e1017]:
+            - /url: /watch?v=eWP1udNX1wk
+            - generic [ref=e1024]: 3:15
+          - generic [ref=e1026]:
+            - generic [ref=e1027]:
+              - heading "Learn colors with this fun colour song for kids | Learning colors like red, green, blue with music 3 minutes, 15 seconds" [level=3] [ref=e1028]:
+                - link "Learn colors with this fun colour song for kids | Learning colors like red, green, blue with music 3 minutes, 15 seconds" [ref=e1029]:
+                  - /url: /watch?v=eWP1udNX1wk
+                  - text: Learn colors with this fun colour song for kids | Learning colors like red, green, blue with music
+              - generic [ref=e1031]:
+                - generic [ref=e1033]: ABC Kidi
+                - generic [ref=e1034]:
+                  - generic [ref=e1035]: 651 views
+                  - generic [ref=e1036]: •
+                  - generic [ref=e1037]: 14 hours ago
+                - generic [ref=e1042]: New
+            - button "More actions" [ref=e1045]:
+              - generic [ref=e1049]:
+                - img
+        - generic [ref=e1054] [cursor=pointer]:
+          - link [ref=e1055]:
+            - /url: /watch?v=HWDB__DxHQo
+            - generic [ref=e1062]: 2:56
+          - generic [ref=e1064]:
+            - generic [ref=e1065]:
+              - heading "Alphabet, ABC song, ABCD, A to Z, Kids rhymes, collection for writing along dotted lines for toddler 2 minutes, 56 seconds" [level=3] [ref=e1066]:
+                - link "Alphabet, ABC song, ABCD, A to Z, Kids rhymes, collection for writing along dotted lines for toddler 2 minutes, 56 seconds" [ref=e1067]:
+                  - /url: /watch?v=HWDB__DxHQo
+                  - text: Alphabet, ABC song, ABCD, A to Z, Kids rhymes, collection for writing along dotted lines for toddler
+              - generic [ref=e1069]:
+                - generic [ref=e1071]: Guru Study Class
+                - generic [ref=e1072]:
+                  - generic [ref=e1073]: 111 views
+                  - generic [ref=e1074]: •
+                  - generic [ref=e1075]: 7 hours ago
+                - generic [ref=e1080]: New
+            - button "More actions" [ref=e1083]:
+              - generic [ref=e1087]:
+                - img
+        - generic [ref=e1092] [cursor=pointer]:
+          - link [ref=e1093]:
+            - /url: /watch?v=VATNwZ3WSaY
+            - generic [ref=e1100]: 4:53
+          - generic [ref=e1102]:
+            - generic [ref=e1103]:
+              - heading "TT 71. A for Apple 🍎 | इंग्लिश एबीसीडी | ए पर एप्पल की स्पेलिंग | Nursery Rhymes for kindergarten 4 minutes, 53 seconds" [level=3] [ref=e1104]:
+                - link "TT 71. A for Apple 🍎 | इंग्लिश एबीसीडी | ए पर एप्पल की स्पेलिंग | Nursery Rhymes for kindergarten 4 minutes, 53 seconds" [ref=e1105]:
+                  - /url: /watch?v=VATNwZ3WSaY
+                  - text: TT 71. A for Apple 🍎 | इंग्लिश एबीसीडी | ए पर एप्पल की स्पेलिंग | Nursery Rhymes for kindergarten
+              - generic [ref=e1107]:
+                - generic [ref=e1109]: Tiny Toons ABC
+                - generic [ref=e1110]:
+                  - generic [ref=e1111]: 1.1K views
+                  - generic [ref=e1112]: •
+                  - generic [ref=e1113]: 5 hours ago
+                - generic [ref=e1118]: New
+            - button "More actions" [ref=e1121]:
+              - generic [ref=e1125]:
+                - img
+        - generic [ref=e1130] [cursor=pointer]:
+          - link [ref=e1131]:
+            - /url: /watch?v=Y2NiVlbkLTA
+            - generic [ref=e1138]: 3:49
+          - generic [ref=e1140]:
+            - generic [ref=e1141]:
+              - 'heading "Interactive Game For Kids Smart Learning Playground #kidsgames 3 minutes, 49 seconds" [level=3] [ref=e1142]':
+                - 'link "Interactive Game For Kids Smart Learning Playground #kidsgames 3 minutes, 49 seconds" [ref=e1143]':
+                  - /url: /watch?v=Y2NiVlbkLTA
+                  - text: "Interactive Game For Kids Smart Learning Playground #kidsgames"
+              - generic [ref=e1145]:
+                - generic [ref=e1147]: Games For Kids - Cartoon Style
+                - generic [ref=e1148]:
+                  - generic [ref=e1149]: 50 views
+                  - generic [ref=e1150]: •
+                  - generic [ref=e1151]: 2 weeks ago
+            - button "More actions" [ref=e1154]:
+              - generic [ref=e1158]:
+                - img
+```

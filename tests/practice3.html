@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Automation Master Practice Lab</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:30px;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+button{
+padding:8px 12px;
+margin:5px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+}
+
+table,th,td{
+border:1px solid gray;
+padding:10px;
+}
+
+#dropzone{
+width:200px;
+height:120px;
+border:2px dashed gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>MASTER AUTOMATION PRACTICE LAB</h1>
+
+<!-- INPUT PRACTICE -->
+
+<div class="section">
+
+<h2>Input Fields (10 scenarios)</h2>
+
+<input id="name" placeholder="Enter Name">
+
+<input id="email" type="email" placeholder="Enter Email">
+
+<input id="password" type="password">
+
+<textarea id="address"></textarea>
+
+</div>
+
+
+<!-- BUTTON PRACTICE -->
+
+<div class="section">
+
+<h2>Buttons (10 scenarios)</h2>
+
+<button id="loginBtn">Login</button>
+
+<button onclick="dynamicButton()">Generate Button</button>
+
+<div id="dynamicArea"></div>
+
+</div>
+
+
+<!-- CHECKBOX -->
+
+<div class="section">
+
+<h2>Checkbox (10 scenarios)</h2>
+
+<input type="checkbox" id="java">Java
+
+<input type="checkbox" id="selenium">Selenium
+
+<input type="checkbox" id="playwright">Playwright
+
+</div>
+
+
+<!-- RADIO -->
+
+<div class="section">
+
+<h2>Radio Buttons</h2>
+
+<input type="radio" name="gender">Male
+
+<input type="radio" name="gender">Female
+
+</div>
+
+
+<!-- DROPDOWN -->
+
+<div class="section">
+
+<h2>Dropdown</h2>
+
+<select id="country">
+
+<option>India</option>
+<option>USA</option>
+<option>UK</option>
+
+</select>
+
+</div>
+
+
+<!-- FILE UPLOAD -->
+
+<div class="section">
+
+<h2>File Upload</h2>
+
+<input type="file" id="upload">
+
+</div>
+
+
+<!-- DATE PICKER -->
+
+<div class="section">
+
+<h2>Date Picker</h2>
+
+<input type="date" id="datePicker">
+
+</div>
+
+
+<!-- ALERTS -->
+
+<div class="section">
+
+<h2>Alerts</h2>
+
+<button onclick="alert('Alert Message')">Alert</button>
+
+<button onclick="confirm('Confirm action')">Confirm</button>
+
+<button onclick="prompt('Enter name')">Prompt</button>
+
+</div>
+
+
+<!-- DRAG DROP -->
+
+<div class="section">
+
+<h2>Drag and Drop</h2>
+
+<div draggable="true"
+style="width:100px;height:100px;background:orange">
+Drag
+</div>
+
+<div id="dropzone">Drop Here</div>
+
+</div>
+
+
+<!-- TABLE -->
+
+<div class="section">
+
+<h2>User Table</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Nagaraju</td>
+<td>Active</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>John</td>
+<td>Inactive</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="section">
+
+<h2>Search Users</h2>
+
+<input id="searchBox" onkeyup="searchUser()">
+
+<ul id="users">
+
+<li>Nagaraju</li>
+<li>John</li>
+<li>David</li>
+<li>Priya</li>
+
+</ul>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="section">
+
+<h2>Modal Popup</h2>
+
+<button onclick="openModal()">Open</button>
+
+<div id="modal" class="hidden">
+
+<p>Modal Content</p>
+
+<button onclick="closeModal()">Close</button>
+
+</div>
+
+</div>
+
+
+<!-- IFRAME -->
+
+<div class="section">
+
+<h2>Iframe</h2>
+
+<iframe srcdoc="
+<input id='frameInput'>
+<button>Submit</button>
+"></iframe>
+
+</div>
+
+
+<!-- BANKING SCENARIO -->
+
+<div class="section">
+
+<h2>Bank Transfer</h2>
+
+<input placeholder="Account Number">
+
+<input placeholder="Amount">
+
+<button>Transfer</button>
+
+</div>
+
+
+<!-- ECOMMERCE -->
+
+<div class="section">
+
+<h2>Add To Cart</h2>
+
+<button>Add Laptop</button>
+
+<button>Add Phone</button>
+
+</div>
+
+
+<!-- HEALTHCARE -->
+
+<div class="section">
+
+<h2>Book Appointment</h2>
+
+<input placeholder="Patient Name">
+
+<input type="date">
+
+<select>
+
+<option>Doctor A</option>
+<option>Doctor B</option>
+
+</select>
+
+<button>Book</button>
+
+</div>
+
+<script>
+
+function dynamicButton(){
+
+let btn=document.createElement("button")
+
+btn.innerText="Dynamic Button"
+
+document.getElementById("dynamicArea").appendChild(btn)
+
+}
+
+function openModal(){
+
+document.getElementById("modal").style.display="block"
+
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none"
+
+}
+
+function searchUser(){
+
+let input=document.getElementById("searchBox").value.toLowerCase()
+
+let list=document.querySelectorAll("#users li")
+
+list.forEach(user=>{
+
+user.style.display=user.innerText.toLowerCase().includes(input)?"":"none"
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

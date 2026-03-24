@@ -1,0 +1,401 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: "🎉 Free Shipping on Orders Over $50! Use Code: FREESHIP"
+      - generic [ref=e6]: "Customer Support: 1-800-LITTLEHARTS"
+    - generic [ref=e7]:
+      - link "LittleHarts Home" [ref=e8] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e9]: 🛍️
+        - generic [ref=e10]: LittleHarts
+      - generic [ref=e11]:
+        - textbox "Search products" [active] [ref=e12]:
+          - /placeholder: Search for products, brands and more...
+        - button "Search" [ref=e13] [cursor=pointer]: 🔍
+      - generic [ref=e14]:
+        - button "Login to your account" [ref=e15] [cursor=pointer]: 👤 Login
+        - button "View wishlist" [ref=e16] [cursor=pointer]:
+          - text: ❤️ Wishlist
+          - generic [ref=e17]: "0"
+        - button "View shopping cart" [ref=e18] [cursor=pointer]:
+          - text: 🛒 Cart
+          - generic [ref=e19]: "0"
+  - navigation [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22] [cursor=pointer]: ☰ All Categories
+      - generic [ref=e23]:
+        - link "Home" [ref=e24] [cursor=pointer]:
+          - /url: "#"
+        - link "Today's Deals" [ref=e25] [cursor=pointer]:
+          - /url: "#"
+        - link "New Arrivals" [ref=e26] [cursor=pointer]:
+          - /url: "#"
+        - link "Best Sellers" [ref=e27] [cursor=pointer]:
+          - /url: "#"
+        - link "Mobiles" [ref=e28] [cursor=pointer]:
+          - /url: "#"
+        - link "Fashion" [ref=e29] [cursor=pointer]:
+          - /url: "#"
+        - link "Electronics" [ref=e30] [cursor=pointer]:
+          - /url: "#"
+        - link "Help" [ref=e31] [cursor=pointer]:
+          - /url: "#"
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e35]:
+        - generic [ref=e37]:
+          - heading "Mega Sale Coming!" [level=2] [ref=e38]
+          - paragraph [ref=e39]: Up to 70% off on all electronics. Limited time offer!
+          - link "Shop Now" [ref=e40] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e42]:
+          - heading "Fashion Week Special" [level=2] [ref=e43]
+          - paragraph [ref=e44]: Discover the latest trends in fashion
+          - link "Explore Fashion" [ref=e45] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e47]:
+          - heading "New Arrivals" [level=2] [ref=e48]
+          - paragraph [ref=e49]: Check out our latest collection
+          - link "View Collection" [ref=e50] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e52]:
+          - heading "Free Shipping" [level=2] [ref=e53]
+          - paragraph [ref=e54]: On all orders above $50
+          - link "Start Shopping" [ref=e55] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e62]:
+        - heading "Featured Products" [level=2] [ref=e63]
+        - generic [ref=e64]:
+          - complementary [ref=e65]:
+            - generic [ref=e66]:
+              - heading "Categories" [level=3] [ref=e67]
+              - generic [ref=e68] [cursor=pointer]:
+                - checkbox "Electronics" [ref=e69]
+                - generic [ref=e70]: Electronics
+              - generic [ref=e71] [cursor=pointer]:
+                - checkbox "Fashion" [ref=e72]
+                - generic [ref=e73]: Fashion
+              - generic [ref=e74] [cursor=pointer]:
+                - checkbox "Home & Living" [ref=e75]
+                - generic [ref=e76]: Home & Living
+              - generic [ref=e77] [cursor=pointer]:
+                - checkbox "Beauty" [ref=e78]
+                - generic [ref=e79]: Beauty
+              - generic [ref=e80] [cursor=pointer]:
+                - checkbox "Sports" [ref=e81]
+                - generic [ref=e82]: Sports
+              - generic [ref=e83] [cursor=pointer]:
+                - checkbox "Books" [ref=e84]
+                - generic [ref=e85]: Books
+              - generic [ref=e86] [cursor=pointer]:
+                - checkbox "Toys" [ref=e87]
+                - generic [ref=e88]: Toys
+              - generic [ref=e89] [cursor=pointer]:
+                - checkbox "Grocery" [ref=e90]
+                - generic [ref=e91]: Grocery
+            - generic [ref=e92]:
+              - heading "Price Range" [level=3] [ref=e93]
+              - generic [ref=e94]:
+                - spinbutton [ref=e95]
+                - generic [ref=e96]: to
+                - spinbutton [ref=e97]
+              - button "Apply" [ref=e98] [cursor=pointer]
+            - generic [ref=e99]:
+              - heading "Customer Rating" [level=3] [ref=e100]
+              - generic [ref=e101] [cursor=pointer]:
+                - radio "⭐⭐⭐⭐ & Above" [ref=e102]
+                - generic [ref=e103]: ⭐⭐⭐⭐ & Above
+              - generic [ref=e104] [cursor=pointer]:
+                - radio "⭐⭐⭐ & Above" [ref=e105]
+                - generic [ref=e106]: ⭐⭐⭐ & Above
+              - generic [ref=e107] [cursor=pointer]:
+                - radio "⭐⭐ & Above" [ref=e108]
+                - generic [ref=e109]: ⭐⭐ & Above
+              - generic [ref=e110] [cursor=pointer]:
+                - radio "⭐ & Above" [ref=e111]
+                - generic [ref=e112]: ⭐ & Above
+            - button "Clear All Filters" [ref=e113] [cursor=pointer]
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e116]: Showing 20 of 203 products
+              - combobox [ref=e117] [cursor=pointer]:
+                - 'option "Sort By: Relevance" [selected]'
+                - 'option "Price: Low to High"'
+                - 'option "Price: High to Low"'
+                - option "Customer Rating"
+                - option "Newest First"
+            - generic [ref=e118]:
+              - generic [ref=e119] [cursor=pointer]:
+                - generic [ref=e120]:
+                  - generic [ref=e121]: 🎧
+                  - generic [ref=e122]:
+                    - button "Add to wishlist" [ref=e123]: 🤍
+                    - button "Quick view" [ref=e124]: 👁️
+                - generic [ref=e125]:
+                  - text: Electronics
+                  - heading "Wireless Bluetooth Headphones" [level=3] [ref=e126]
+                  - generic [ref=e127]:
+                    - generic [ref=e128]: ★★★☆☆
+                    - generic [ref=e129]: (1,315)
+                  - generic [ref=e130]:
+                    - generic [ref=e131]: $260.91
+                    - generic [ref=e132]: $407.67
+                    - generic [ref=e133]: 36% off
+                  - button "Add to Cart" [ref=e134]
+              - generic [ref=e135] [cursor=pointer]:
+                - generic [ref=e136]:
+                  - generic [ref=e137]: 🎧
+                  - generic [ref=e138]:
+                    - button "Add to wishlist" [ref=e139]: 🤍
+                    - button "Quick view" [ref=e140]: 👁️
+                - generic [ref=e141]:
+                  - text: Electronics
+                  - heading "Wireless Bluetooth Headphones - Variant 2" [level=3] [ref=e142]
+                  - generic [ref=e143]:
+                    - generic [ref=e144]: ★★★★☆
+                    - generic [ref=e145]: (2,756)
+                  - generic [ref=e147]: $295.99
+                  - button "Add to Cart" [ref=e148]
+              - generic [ref=e149] [cursor=pointer]:
+                - generic [ref=e150]: "-0%"
+                - generic [ref=e151]:
+                  - generic [ref=e152]: ⌚
+                  - generic [ref=e153]:
+                    - button "Add to wishlist" [ref=e154]: 🤍
+                    - button "Quick view" [ref=e155]: 👁️
+                - generic [ref=e156]:
+                  - text: Electronics
+                  - heading "Smart Watch Series Pro" [level=3] [ref=e157]
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: ★★★★☆
+                    - generic [ref=e160]: (92)
+                  - generic [ref=e162]: $121.41
+                  - button "Add to Cart" [ref=e163]
+              - generic [ref=e164] [cursor=pointer]:
+                - generic [ref=e165]: "-0%"
+                - generic [ref=e166]:
+                  - generic [ref=e167]: ⌚
+                  - generic [ref=e168]:
+                    - button "Add to wishlist" [ref=e169]: 🤍
+                    - button "Quick view" [ref=e170]: 👁️
+                - generic [ref=e171]:
+                  - text: Electronics
+                  - heading "Smart Watch Series Pro - Variant 2" [level=3] [ref=e172]
+                  - generic [ref=e173]:
+                    - generic [ref=e174]: ★★★★☆
+                    - generic [ref=e175]: (1,756)
+                  - generic [ref=e177]: $447.65
+                  - button "Add to Cart" [ref=e178]
+              - generic [ref=e179] [cursor=pointer]:
+                - generic [ref=e180]: BESTSELLER
+                - generic [ref=e181]:
+                  - generic [ref=e182]: ⌚
+                  - generic [ref=e183]:
+                    - button "Add to wishlist" [ref=e184]: 🤍
+                    - button "Quick view" [ref=e185]: 👁️
+                - generic [ref=e186]:
+                  - text: Electronics
+                  - heading "Smart Watch Series Pro - Variant 3" [level=3] [ref=e187]
+                  - generic [ref=e188]:
+                    - generic [ref=e189]: ★★★★☆
+                    - generic [ref=e190]: (468)
+                  - generic [ref=e191]:
+                    - generic [ref=e192]: $124.61
+                    - generic [ref=e193]: $239.64
+                    - generic [ref=e194]: 48% off
+                  - button "Add to Cart" [ref=e195]
+              - generic [ref=e196] [cursor=pointer]:
+                - generic [ref=e197]:
+                  - generic [ref=e198]: 🔋
+                  - generic [ref=e199]:
+                    - button "Add to wishlist" [ref=e200]: 🤍
+                    - button "Quick view" [ref=e201]: 👁️
+                - generic [ref=e202]:
+                  - text: Electronics
+                  - heading "Portable Power Bank 20000mAh" [level=3] [ref=e203]
+                  - generic [ref=e204]:
+                    - generic [ref=e205]: ★★★☆☆
+                    - generic [ref=e206]: (55)
+                  - generic [ref=e208]: $70.67
+                  - button "Add to Cart" [ref=e209]
+              - generic [ref=e210] [cursor=pointer]:
+                - generic [ref=e211]:
+                  - generic [ref=e212]: 🔋
+                  - generic [ref=e213]:
+                    - button "Add to wishlist" [ref=e214]: 🤍
+                    - button "Quick view" [ref=e215]: 👁️
+                - generic [ref=e216]:
+                  - text: Electronics
+                  - heading "Portable Power Bank 20000mAh - Variant 2" [level=3] [ref=e217]
+                  - generic [ref=e218]:
+                    - generic [ref=e219]: ★★★☆☆
+                    - generic [ref=e220]: (3,635)
+                  - generic [ref=e222]: $45.03
+                  - button "Add to Cart" [ref=e223]
+              - generic [ref=e224] [cursor=pointer]:
+                - generic [ref=e225]:
+                  - generic [ref=e226]: 🔋
+                  - generic [ref=e227]:
+                    - button "Add to wishlist" [ref=e228]: 🤍
+                    - button "Quick view" [ref=e229]: 👁️
+                - generic [ref=e230]:
+                  - text: Electronics
+                  - heading "Portable Power Bank 20000mAh - Variant 3" [level=3] [ref=e231]
+                  - generic [ref=e232]:
+                    - generic [ref=e233]: ★★★★☆
+                    - generic [ref=e234]: (149)
+                  - generic [ref=e235]:
+                    - generic [ref=e236]: $38.09
+                    - generic [ref=e237]: $48.22
+                    - generic [ref=e238]: 21% off
+                  - button "Add to Cart" [ref=e239]
+              - generic [ref=e240] [cursor=pointer]:
+                - generic [ref=e241]:
+                  - generic [ref=e242]: 🔌
+                  - generic [ref=e243]:
+                    - button "Add to wishlist" [ref=e244]: 🤍
+                    - button "Quick view" [ref=e245]: 👁️
+                - generic [ref=e246]:
+                  - text: Electronics
+                  - heading "USB-C Fast Charger 65W" [level=3] [ref=e247]
+                  - generic [ref=e248]:
+                    - generic [ref=e249]: ★★★☆☆
+                    - generic [ref=e250]: (4,830)
+                  - generic [ref=e252]: $55.76
+                  - button "Add to Cart" [ref=e253]
+              - generic [ref=e254] [cursor=pointer]:
+                - generic [ref=e255]:
+                  - generic [ref=e256]: 🔌
+                  - generic [ref=e257]:
+                    - button "Add to wishlist" [ref=e258]: 🤍
+                    - button "Quick view" [ref=e259]: 👁️
+                - generic [ref=e260]:
+                  - text: Electronics
+                  - heading "USB-C Fast Charger 65W - Variant 2" [level=3] [ref=e261]
+                  - generic [ref=e262]:
+                    - generic [ref=e263]: ★★★★☆
+                    - generic [ref=e264]: (3,756)
+                  - generic [ref=e265]:
+                    - generic [ref=e266]: $37.87
+                    - generic [ref=e267]: $57.39
+                    - generic [ref=e268]: 34% off
+                  - button "Add to Cart" [ref=e269]
+              - generic [ref=e270] [cursor=pointer]:
+                - generic [ref=e271]: NEW
+                - generic [ref=e272]:
+                  - generic [ref=e273]: 🔌
+                  - generic [ref=e274]:
+                    - button "Add to wishlist" [ref=e275]: 🤍
+                    - button "Quick view" [ref=e276]: 👁️
+                - generic [ref=e277]:
+                  - text: Electronics
+                  - heading "USB-C Fast Charger 65W - Variant 3" [level=3] [ref=e278]
+                  - generic [ref=e279]:
+                    - generic [ref=e280]: ★★★☆☆
+                    - generic [ref=e281]: (3,529)
+                  - generic [ref=e283]: $39.38
+                  - button "Add to Cart" [ref=e284]
+              - generic [ref=e285] [cursor=pointer]:
+                - generic [ref=e286]: NEW
+                - generic [ref=e287]:
+                  - generic [ref=e288]: 🖱️
+                  - generic [ref=e289]:
+                    - button "Add to wishlist" [ref=e290]: 🤍
+                    - button "Quick view" [ref=e291]: 👁️
+                - generic [ref=e292]:
+                  - text: Electronics
+                  - heading "Wireless Gaming Mouse" [level=3] [ref=e293]
+                  - generic [ref=e294]:
+                    - generic [ref=e295]: ★★★★☆
+                    - generic [ref=e296]: (4,866)
+                  - generic [ref=e298]: $89.09
+                  - button "Add to Cart" [ref=e299]
+              - generic [ref=e300] [cursor=pointer]:
+                - generic [ref=e301]: "-48%"
+                - generic [ref=e302]:
+                  - generic [ref=e303]: 🖱️
+                  - generic [ref=e304]:
+                    - button "Add to wishlist" [ref=e305]: 🤍
+                    - button "Quick view" [ref=e306]: 👁️
+                - generic [ref=e307]:
+                  - text: Electronics
+                  - heading "Wireless Gaming Mouse - Variant 2" [level=3] [ref=e308]
+                  - generic [ref=e309]:
+                    - generic [ref=e310]: ★★★★☆
+                    - generic [ref=e311]: (3,064)
+                  - generic [ref=e312]:
+                    - generic [ref=e313]: $98.04
+                    - generic [ref=e314]: $188.53
+                    - generic [ref=e315]: 48% off
+                  - button "Add to Cart" [ref=e316]
+              - generic [ref=e317] [cursor=pointer]:
+                - generic [ref=e318]: BESTSELLER
+                - generic [ref=e319]:
+                  - generic [ref=e320]: 🖱️
+                  - generic [ref=e321]:
+                    - button "Add to wishlist" [ref=e322]: 🤍
+                    - button "Quick view" [ref=e323]: 👁️
+                - generic [ref=e324]:
+                  - text: Electronics
+                  - heading "Wireless Gaming Mouse - Variant 3" [level=3] [ref=e325]
+                  - generic [ref=e326]:
+                    - generic [ref=e327]: ★★★★☆
+                    - generic [ref=e328]: (1,819)
+                  - generic [ref=e330]: $134.32
+                  - button "Add to Cart" [ref=e331]
+              - generic [ref=e332] [cursor=pointer]:
+                - generic [ref=e333]:
+                  - generic [ref=e334]: ⌨️
+                  - generic [ref=e335]:
+                    - button "Add to wishlist" [ref=e336]: 🤍
+                    - button "Quick view" [ref=e337]: 👁️
+                - generic [ref=e338]:
+                  - text: Electronics
+                  - heading "Mechanical Keyboard RGB" [level=3] [ref=e339]
+                  - generic [ref=e340]:
+                    - generic [ref=e341]: ★★★★☆
+                    - generic [ref=e342]: (2,871)
+                  - generic [ref=e344]: $149.66
+                  - button "Add to Cart" [ref=e345]
+              - generic [ref=e346] [cursor=pointer]:
+                - generic [ref=e347]: "-0%"
+                - generic [ref=e348]:
+                  - generic [ref=e349]: ⌨️
+                  - generic [ref=e350]:
+                    - button "Add to wishlist" [ref=e351]: 🤍
+                    - button "Quick view" [ref=e352]: 👁️
+                - generic [ref=e353]:
+                  - text: Electronics
+                  - heading "Mechanical Keyboard RGB - Variant 2" [level=3] [ref=e354]
+                  - generic [ref=e355]:
+                    - generic [ref=e356]: ★★★★☆
+                    - generic [ref=e357]: (4,769)
+                  - generic [ref=e359]: $71.21
+                  - button "Add to Cart" [ref=e360]
+              - generic [ref=e361] [cursor=pointer]:
+                - generic [ref=e362]: "-22%"
+                - generic [ref=e363]:
+                  - generic [ref=e364]: ⌨️
+                  - generic [ref=e365]:
+                    - button "Add to wishlist" [ref=e366]: 🤍
+                    - button "Quick view" [ref=e367]: 👁️
+                - generic [ref=e368]:
+                  - text: Electronics
+                  - heading "Mechanical Keyboard RGB - Variant 3" [level=3] [ref=e369]
+                  - generic [ref=e370]:
+                    - generic [ref=e371]: ★★★★☆
+                    - generic [ref=e372]: (4,152)
+                  - generic [ref=e373]:
+                    - generic [ref=e374]: $177.35
+                    - generic [ref=e375]: $227.38
+                    - generic [ref=e376]: 22% off
+                  - button "Add to Cart" [ref=e377]
+  - option "United States" [selected]
+  - option "Canada"
+  - option "United Kingdom"
+  - option "Australia"
+  - option "India"
+```

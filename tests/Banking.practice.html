@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Harts - E2E Banking Automation Lab (India)</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #004494;
+            --accent-color: #00a8cc;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-bg: #f4f6f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; padding: 0; background-color: var(--light-bg); color: var(--text-dark); height: 100vh; display: flex; flex-direction: column; }
+
+        /* --- Utility Classes --- */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .gap-2 { gap: 0.5rem; }
+        
+        /* --- Toast Notifications --- */
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast {
+            background: #fff; padding: 15px 20px; margin-bottom: 10px; border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); border-radius: 4px; min-width: 250px;
+            animation: slideIn 0.3s ease-out;
+        }
+        .toast.success { border-color: var(--success-color); }
+        .toast.error { border-color: var(--danger-color); }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        /* --- Login Section --- */
+        #login-section {
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+            background: linear-gradient(135deg, #ff9933, #ffffff, #138808); /* Indian Flag gradient hint */
+        }
+        .login-card {
+            background: white; padding: 2.5rem; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%; max-width: 400px;
+        }
+        .form-group { margin-bottom: 1rem; text-align: left; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-control {
+            width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-primary { background: var(--primary-color); color: white; width: 100%; }
+        .btn-primary:hover { background: var(--secondary-color); }
+        .btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-danger { background: var(--danger-color); color: white; }
+        
+        .spinner {
+            border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-color); border-radius: 50%;
+            width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 10px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- Layout (Sidebar + Main) --- */
+        .app-layout { display: flex; height: 100vh; overflow: hidden; }
+        .sidebar {
+            width: 250px; background: #2c3e50; color: white; display: flex; flex-direction: column;
+            padding-top: 20px; flex-shrink: 0;
+        }
+        .brand { font-size: 1.5rem; font-weight: bold; text-align: center; margin-bottom: 2rem; color: var(--accent-color); }
+        .nav-link {
+            padding: 15px 20px; color: #b0c4de; text-decoration: none; display: block; cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active { background: #34495e; color: white; border-left-color: var(--accent-color); }
+        .main-content { flex: 1; padding: 2rem; overflow-y: auto; position: relative; }
+        
+        /* --- Dashboard Cards --- */
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary-color);
+        }
+        .card h3 { margin-top: 0; color: #555; font-size: 1rem; }
+        .card .value { font-size: 1.8rem; font-weight: bold; color: var(--text-dark); }
+
+        /* --- Tables --- */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: white; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: 600; }
+        .status-badge { padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+        .status-success { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+
+        /* --- Advanced Elements --- */
+        .hover-reveal-btn { opacity: 0; transition: opacity 0.3s; cursor: pointer; color: var(--primary-color); }
+        tr:hover .hover-reveal-btn { opacity: 1; }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal { background: white; padding: 2rem; border-radius: 8px; width: 400px; max-width: 90%; }
+        
+        /* --- Footer --- */
+        footer { text-align: center; padding: 1rem; color: #777; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- SECTION 1: LOGIN MODULE -->
+    <section id="login-section" data-testid="login-page">
+        <div class="login-card">
+            <div class="text-center mb-2">
+                <h2 style="color: var(--primary-color);">Little Harts</h2>
+                <p>Secure Banking Portal (India)</p>
+            </div>
+            
+            <form id="login-form" data-testid="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" data-testid="username-input" placeholder="nagarju" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" data-testid="password-input" placeholder="password123">
+                </div>
+                
+                <div class="form-group flex justify-between items-center">
+                    <div>
+                        <input type="checkbox" id="remember-me" name="remember-me" data-testid="remember-me">
+                        <label for="remember-me" style="margin:0; font-weight:normal;">Remember Me</label>
+                    </div>
+                    <a href="#" id="forgot-password" data-testid="forgot-password">Forgot Password?</a>
+                </div>
+
+                <div id="login-error" class="hidden mb-2" style="color: var(--danger-color); font-size: 0.9rem;" data-testid="login-error">
+                    Invalid username or password.
+                </div>
+
+                <button type="submit" id="login-btn" name="login-btn" class="btn btn-primary" data-testid="login-btn" disabled>Login</button>
+                <div id="login-spinner" class="spinner hidden"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAIN APP LAYOUT (Hidden by default) -->
+    <div id="app-layout" class="app-layout hidden">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">Little Harts</div>
+            <a class="nav-link active" onclick="router('dashboard')" data-testid="nav-dashboard">Dashboard</a>
+            <a class="nav-link" onclick="router('transfer')" data-testid="nav-transfer">Fund Transfer</a>
+            <a class="nav-link" onclick="router('transactions')" data-testid="nav-transactions">Transactions</a>
+            <a class="nav-link" onclick="router('beneficiaries')" data-testid="nav-beneficiaries">Beneficiaries</a>
+            <a class="nav-link" onclick="router('bills')" data-testid="nav-bills">Pay Bills</a>
+            <a class="nav-link" onclick="router('profile')" data-testid="nav-profile">Profile</a>
+            <a class="nav-link" onclick="router('advanced')" data-testid="nav-advanced">Advanced Lab</a>
+            <div style="margin-top: auto;">
+                <a class="nav-link" onclick="logout()" data-testid="nav-logout" style="color: #ff6b6b;">Logout</a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="flex justify-between items-center mb-2">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="user-info">
+                    Welcome, <span id="user-display-name" data-testid="user-display-name">User</span> | 
+                    <span id="session-timer" style="font-size: 0.8rem; color: #777;">Session: 05:00</span>
+                </div>
+            </header>
+
+            <!-- SECTION 2: DASHBOARD -->
+            <section id="dashboard" class="view">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Available Balance</h3>
+                        <div class="value" id="dashboard-balance" data-testid="account-balance">₹0.00</div>
+                        <small id="last-updated">Updated: Just now</small>
+                    </div>
+                    <div class="card">
+                        <h3>Account Number</h3>
+                        <div class="value" id="account-number" data-testid="account-number">1002938475</div>
+                        <small>Savings Account</small>
+                    </div>
+                    <div class="card">
+                        <h3>Account Holder</h3>
+                        <div class="value" id="account-holder" data-testid="account-holder">User Name</div>
+                        <small id="last-login">Last Login: Loading...</small>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <h3>Quick Actions</h3>
+                    <div class="flex gap-2">
+                        <button class="btn btn-primary" style="width: auto;" onclick="router('transfer')">Transfer Money</button>
+                        <button class="btn btn-secondary" style="width: auto;" onclick="router('bills')">Pay Bills</button>
+                        <button class="btn btn-primary" style="background: var(--accent-color); width: auto;" onclick="downloadStatement()">Download Statement</button>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <h3>Recent Transactions (Preview)</h3>
+                    <div class="table-responsive">
+                        <table id="recent-transactions-table">
+                            <thead><tr><th>ID</th><th>Date</th><th>Type</th><th>Amount</th></tr></thead>
+                            <tbody><!-- Populated by JS --></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: FUND TRANSFER -->
+            <section id="transfer" class="view hidden">
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <h3>Transfer Funds (IMPS/NEFT)</h3>
+                    <form id="transfer-form" onsubmit="handleTransfer(event)">
+                        <div class="form-group">
+                            <label>From Account</label>
+                            <select id="from-account" name="from-account" class="form-control" data-testid="from-account">
+                                <option value="1002938475">Savings - 1002938475 (Bal: <span class="bal-display">₹0.00</span>)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>To Beneficiary</label>
+                            <select id="to-beneficiary" name="to-beneficiary" class="form-control" data-testid="to-beneficiary">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="transfer-amount" name="transfer-amount" class="form-control" data-testid="transfer-amount" min="1" step="1" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Remarks</label>
+                            <textarea id="transfer-remarks" name="transfer-remarks" class="form-control" data-testid="transfer-remarks" rows="3"></textarea>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" id="transfer-btn" class="btn btn-primary" data-testid="transfer-btn">Transfer</button>
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('transfer-form').reset()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 4: TRANSACTION HISTORY -->
+            <section id="transactions" class="view hidden">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3>Transaction History</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="search-tx" placeholder="Search ID..." class="form-control" style="width: 200px;" onkeyup="filterTransactions()">
+                            <button class="btn btn-secondary" onclick="sortTransactions()" data-testid="sort-tx-btn">Sort Amount</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="full-tx-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Type</th>
+                                    <th>Amount (₹)</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-table-body">
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination Simulation -->
+                    <div class="flex justify-between items-center mt-2">
+                        <span>Showing <span id="tx-count">0</span> transactions</span>
+                        <div>
+                            <button class="btn btn-secondary" style="padding: 5px 10px;" disabled>Prev</button>
+                            <button class="btn btn-secondary" style="padding: 5px 10px;">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: BENEFICIARIES -->
+            <section id="beneficiaries" class="view hidden">
+                <div class="flex gap-2 mb-2" style="align-items: flex-start;">
+                    <div class="card" style="flex: 1; max-width: 400px;">
+                        <h3>Add Beneficiary</h3>
+                        <form id="beneficiary-form" onsubmit="addBeneficiary(event)">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="ben-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Account Number</label>
+                                <input type="text" id="ben-acc" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Bank Name</label>
+                                <input type="text" id="ben-bank" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>IFSC Code</label>
+                                <input type="text" id="ben-ifsc" class="form-control" required pattern="[A-Z]{4}0[A-Z0-9]{6}" title="Valid IFSC required (e.g. SBIN0001234)">
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-testid="add-ben-btn">Add Beneficiary</button>
+                        </form>
+                    </div>
+                    
+                    <div class="card" style="flex: 2;">
+                        <h3>Saved Beneficiaries</h3>
+                        <table id="beneficiary-table">
+                            <thead><tr><th>Name</th><th>Account</th><th>Bank</th><th>IFSC</th><th>Action</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: BILL PAYMENT -->
+            <section id="bills" class="view hidden">
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <h3>Pay Bills (India)</h3>
+                    <form id="bill-form" onsubmit="payBill(event)">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="bill-category" class="form-control" onchange="updateProviders()" data-testid="bill-category">
+                                <option value="">Select Category</option>
+                                <option value="electricity">Electricity (BSES/MSEB)</option>
+                                <option value="water">Water</option>
+                                <option value="internet">Internet (Jio/Airtel)</option>
+                                <option value="mobile">Mobile Recharge</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Provider</label>
+                            <select id="bill-provider" class="form-control" data-testid="bill-provider" disabled>
+                                <option value="">Select Provider</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Consumer ID / Mobile Number</label>
+                            <input type="text" id="bill-number" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="bill-amount" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-testid="pay-bill-btn">Pay Now</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 7: PROFILE & SETTINGS -->
+            <section id="profile" class="view hidden">
+                <div class="card" style="max-width: 600px;">
+                    <h3>Profile Settings</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profile-name" class="form-control" value="Nagarju">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profile-email" class="form-control" value="nagarju@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="profile-phone" class="form-control" value="9988776655">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="profile-address" class="form-control" rows="2">1-2-3 Main Street, Hyderabad</textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveProfile()" data-testid="save-profile-btn">Save Changes</button>
+
+                    <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #eee;">
+
+                    <h3>Change Password</h3>
+                    <form onsubmit="changePassword(event)">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="cp-current" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="cp-new" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="cp-confirm" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Update Password</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 9 & 10: ADVANCED AUTOMATION LAB -->
+            <section id="advanced" class="view hidden">
+                <div class="dashboard-grid">
+                    <!-- Browser Interactions -->
+                    <div class="card">
+                        <h3>Browser Interactions</h3>
+                        <button class="btn btn-danger mb-2" onclick="triggerNativeAlert()" style="width:100%; margin-bottom: 5px;">Trigger Alert</button>
+                        <button class="btn btn-warning mb-2" onclick="triggerNativeConfirm()" style="width:100%; margin-bottom: 5px;">Trigger Confirm</button>
+                        <button class="btn btn-secondary mb-2" onclick="triggerNativePrompt()" style="width:100%; margin-bottom: 5px;">Trigger Prompt</button>
+                        <hr>
+                        <label>Upload KYC (File Input)</label>
+                        <input type="file" id="kyc-upload" data-testid="file-upload" class="form-control" onchange="handleFileUpload(this)">
+                    </div>
+
+                    <!-- Dynamic & Challenge Elements -->
+                    <div class="card">
+                        <h3>Dynamic Elements</h3>
+                        <p class="mb-2">Elements that appear after delay:</p>
+                        <button class="btn btn-primary" onclick="revealDelayedElement()" data-testid="reveal-btn">Show Delayed Element</button>
+                        <div id="delayed-element" class="hidden" style="margin-top: 10px; padding: 10px; background: #e2e6ea; border-radius: 4px;">
+                            I appeared after 3 seconds! (ID: <span id="dynamic-id"></span>)
+                        </div>
+                        
+                        <hr class="mt-2 mb-2">
+                        <p>Hidden on Hover Button (Look at table in Transactions)</p>
+                        <p>Dynamic ID Generation: <span id="dynamic-random-id"></span></p>
+                    </div>
+                </div>
+
+                <!-- Hover Table Demo -->
+                <div class="card mt-2">
+                    <h3>Hover Interaction Practice</h3>
+                    <table>
+                        <thead><tr><th>Item</th><th>Status</th><th>Action (Hover Row)</th></tr></thead>
+                        <tbody>
+                            <tr class="hover-row">
+                                <td>Verify Aadhar</td>
+                                <td>Pending</td>
+                                <td><span class="hover-reveal-btn">Upload Now</span></td>
+                            </tr>
+                            <tr class="hover-row">
+                                <td>PAN Linking</td>
+                                <td>Complete</td>
+                                <td><span class="hover-reveal-btn">View Details</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                &copy; 2023 Little Harts Bank. E2E Testing Environment.
+            </footer>
+        </main>
+    </div>
+
+    <!-- Hidden Modal Template for Confirmations -->
+    <div id="modal-template" class="modal-overlay hidden">
+        <div class="modal">
+            <h3 id="modal-title">Confirm Action</h3>
+            <p id="modal-body">Are you sure?</p>
+            <div class="flex gap-2" style="justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-danger" id="modal-confirm-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- STATE MANAGEMENT ---
+        const state = {
+            isLoggedIn: false,
+            // Main User: Nagarju
+            user: { username: 'nagarju', password: 'password123', name: 'Nagarju' },
+            balance: 10000000.00, // 1 Crore (10,000,000)
+            accountNumber: '1002938475',
+            transactions: [
+                { id: 'TXN-8821', date: '2023-10-01', desc: 'Salary Credit', type: 'Credit', amount: 500000, status: 'Success' },
+                { id: 'TXN-7732', date: '2023-10-03', desc: 'Transfer to Modeen', type: 'Debit', amount: 50000, status: 'Success' }
+            ],
+            // Beneficiaries: Modeen, Pooja, Veeresh
+            beneficiaries: [
+                { id: 1, name: 'Modeen', account: '9988776655', bank: 'HDFC Bank', ifsc: 'HDFC0001234' },
+                { id: 2, name: 'Pooja', account: '8877665544', bank: 'ICICI Bank', ifsc: 'ICIC0002345' },
+                { id: 3, name: 'Veeresh', account: '7766554433', bank: 'SBI', ifsc: 'SBIN0003456' }
+            ],
+            providers: {
+                electricity: ['BSES Rajdhani', 'MSEB', 'TNEB'],
+                water: ['Delhi Jal Board', 'Metro Water'],
+                internet: ['Jio Fiber', 'Airtel Xstream'],
+                mobile: ['Jio', 'Airtel', 'Vi']
+            },
+            sessionTimeout: 300, // seconds
+            sessionTimer: null
+        };
+
+        // --- DOM ELEMENTS ---
+        const views = document.querySelectorAll('.view');
+        const loginSection = document.getElementById('login-section');
+        const appLayout = document.getElementById('app-layout');
+        const loginForm = document.getElementById('login-form');
+        const loginBtn = document.getElementById('login-btn');
+        const toastContainer = document.getElementById('toast-container');
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate random dynamic ID for challenge
+            document.getElementById('dynamic-random-id').innerText = 'DYN-' + Math.floor(Math.random() * 10000);
+            checkLoginInputs();
+        });
+
+        // --- NAVIGATION ROUTER ---
+        function router(viewName) {
+            if (!state.isLoggedIn) return;
+            
+            // Update Sidebar
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[data-testid="nav-${viewName}"]`).classList.add('active');
+
+            // Update View
+            views.forEach(view => view.classList.add('hidden'));
+            const target = document.getElementById(viewName);
+            if (target) target.classList.remove('hidden');
+
+            // Update Title
+            const titles = {
+                'dashboard': 'Dashboard', 'transfer': 'Fund Transfer', 'transactions': 'Transaction History',
+                'beneficiaries': 'Manage Beneficiaries', 'bills': 'Pay Bills', 'profile': 'Profile & Settings', 'advanced': 'Advanced Lab'
+            };
+            document.getElementById('page-title').innerText = titles[viewName] || 'Dashboard';
+
+            // Refresh Data based on view
+            if (viewName === 'dashboard') updateDashboard();
+            if (viewName === 'transactions') renderTransactions();
+            if (viewName === 'beneficiaries') renderBeneficiaries();
+            if (viewName === 'transfer') updateTransferDropdown();
+        }
+
+        // --- SECTION 1: LOGIN LOGIC ---
+        loginForm.addEventListener('input', checkLoginInputs);
+
+        function checkLoginInputs() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            // Login button disabled until fields filled
+            loginBtn.disabled = !(u.length > 0 && p.length > 0);
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            // UI Loading State
+            document.getElementById('login-btn').classList.add('hidden');
+            document.getElementById('login-spinner').classList.remove('hidden');
+
+            // Simulate Network Delay (2s)
+            setTimeout(() => {
+                if (u === state.user.username && p === state.user.password) {
+                    performLogin();
+                } else {
+                    document.getElementById('login-error').classList.remove('hidden');
+                    document.getElementById('login-spinner').classList.add('hidden');
+                    document.getElementById('login-btn').classList.remove('hidden');
+                }
+            }, 2000);
+        });
+
+        function performLogin() {
+            state.isLoggedIn = true;
+            loginSection.classList.add('hidden');
+            appLayout.classList.remove('hidden');
+            
+            document.getElementById('user-display-name').innerText = state.user.name;
+            document.getElementById('last-login').innerText = `Last Login: ${new Date().toLocaleString()}`;
+            
+            showToast('Login Successful', 'success');
+            startSessionTimer();
+            updateDashboard();
+        }
+
+        function logout() {
+            // Confirm Dialog
+            if(confirm("Are you sure you want to logout?")) {
+                state.isLoggedIn = false;
+                appLayout.classList.add('hidden');
+                loginSection.classList.remove('hidden');
+                
+                // Reset Login Form
+                loginForm.reset();
+                document.getElementById('login-spinner').classList.add('hidden');
+                document.getElementById('login-btn').classList.remove('hidden');
+                clearInterval(state.sessionTimer);
+                showToast('Logged out successfully', 'success');
+            }
+        }
+
+        // --- SECTION 2: DASHBOARD LOGIC ---
+        function updateDashboard() {
+            document.getElementById('dashboard-balance').innerText = formatCurrency(state.balance);
+            document.querySelectorAll('.bal-display').forEach(el => el.innerText = formatCurrency(state.balance));
+            
+            // Render Recent Transactions (Top 5)
+            const tbody = document.querySelector('#recent-transactions-table tbody');
+            tbody.innerHTML = '';
+            state.transactions.slice(0, 5).forEach(tx => {
+                const row = `<tr>
+                    <td>${tx.id}</td>
+                    <td>${tx.date}</td>
+                    <td>${tx.type}</td>
+                    <td style="color:${tx.type === 'Credit' ? 'green' : 'red'}">${formatCurrency(tx.amount)}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // --- SECTION 3: TRANSFER LOGIC ---
+        function updateTransferDropdown() {
+            const select = document.getElementById('to-beneficiary');
+            select.innerHTML = '<option value="">Select Beneficiary</option>';
+            state.beneficiaries.forEach(ben => {
+                select.innerHTML += `<option value="${ben.id}">${ben.name} - ${ben.account}</option>`;
+            });
+        }
+
+        function handleTransfer(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            const benId = document.getElementById('to-beneficiary').value;
+            const remarks = document.getElementById('transfer-remarks').value;
+
+            if (!benId) {
+                showToast('Please select a beneficiary', 'error');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                showToast('Invalid amount', 'error');
+                return;
+            }
+            if (amount > state.balance) {
+                showToast('Insufficient Balance', 'error');
+                return;
+            }
+
+            // Simulate Processing
+            const btn = document.getElementById('transfer-btn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Deduct Logic
+                state.balance -= amount;
+                const ben = state.beneficiaries.find(b => b.id == benId);
+                
+                const newTx = {
+                    id: 'TXN-' + Math.floor(1000 + Math.random() * 9000),
+                    date: new Date().toISOString().split('T')[0],
+                    desc: `Transfer to ${ben.name} (${remarks})`,
+                    type: 'Debit',
+                    amount: amount,
+                    status: 'Success'
+                };
+                state.transactions.unshift(newTx);
+
+                btn.innerText = originalText;
+                btn.disabled = false;
+                document.getElementById('transfer-form').reset();
+                showToast('Transfer Successful!', 'success');
+                updateDashboard();
+            }, 1500);
+        }
+
+        // --- SECTION 4: TRANSACTION LOGIC ---
+        function renderTransactions(filterText = '') {
+            const tbody = document.getElementById('tx-table-body');
+            tbody.innerHTML = '';
+            
+            let filtered = state.transactions;
+            if (filterText) {
+                filtered = filtered.filter(t => t.id.toLowerCase().includes(filterText.toLowerCase()));
+            }
+
+            document.getElementById('tx-count').innerText = filtered.length;
+
+            filtered.forEach((tx, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${tx.id}</td>
+                    <td>${tx.date}</td>
+                    <td>${tx.desc}</td>
+                    <td><span class="${tx.type === 'Credit' ? 'text-success' : 'text-danger'}">${tx.type}</span></td>
+                    <td>${formatCurrency(tx.amount)}</td>
+                    <td><span class="status-badge status-success">${tx.status}</span></td>
+                    <td><button class="btn btn-secondary" style="padding:2px 8px; font-size: 0.8rem;" onclick="viewTxDetails('${tx.id}')">View</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterTransactions() {
+            const val = document.getElementById('search-tx').value;
+            renderTransactions(val);
+        }
+
+        let sortAsc = false;
+        function sortTransactions() {
+            state.transactions.sort((a, b) => {
+                return sortAsc ? a.amount - b.amount : b.amount - a.amount;
+            });
+            sortAsc = !sortAsc;
+            renderTransactions(document.getElementById('search-tx').value);
+        }
+
+        function viewTxDetails(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            alert(`Transaction Details:\n\nID: ${tx.id}\nDate: ${tx.date}\nDescription: ${tx.desc}\nAmount: ${formatCurrency(tx.amount)}\nStatus: ${tx.status}`);
+        }
+
+        // --- SECTION 5: BENEFICIARY LOGIC ---
+        function renderBeneficiaries() {
+            const tbody = document.querySelector('#beneficiary-table tbody');
+            tbody.innerHTML = '';
+            state.beneficiaries.forEach(ben => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${ben.name}</td>
+                        <td>${ben.account}</td>
+                        <td>${ben.bank}</td>
+                        <td>${ben.ifsc}</td>
+                        <td>
+                            <button class="btn btn-danger" style="padding: 5px 10px;" onclick="deleteBeneficiary(${ben.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function addBeneficiary(e) {
+            e.preventDefault();
+            const name = document.getElementById('ben-name').value;
+            const acc = document.getElementById('ben-acc').value;
+            const bank = document.getElementById('ben-bank').value;
+            const ifsc = document.getElementById('ben-ifsc').value;
+
+            // Validate Duplicate
+            const exists = state.beneficiaries.find(b => b.account === acc);
+            if (exists) {
+                showToast('Beneficiary account already exists', 'error');
+                return;
+            }
+
+            state.beneficiaries.push({
+                id: Date.now(),
+                name, account: acc, bank, ifsc
+            });
+            
+            showToast('Beneficiary Added Successfully', 'success');
+            document.getElementById('beneficiary-form').reset();
+            renderBeneficiaries();
+        }
+
+        function deleteBeneficiary(id) {
+            if(confirm('Are you sure you want to remove this beneficiary?')) {
+                state.beneficiaries = state.beneficiaries.filter(b => b.id !== id);
+                renderBeneficiaries();
+                showToast('Beneficiary Removed', 'success');
+            }
+        }
+
+        // --- SECTION 6: BILL PAYMENT ---
+        function updateProviders() {
+            const cat = document.getElementById('bill-category').value;
+            const provSelect = document.getElementById('bill-provider');
+            provSelect.innerHTML = '<option value="">Select Provider</option>';
+            
+            if (cat && state.providers[cat]) {
+                provSelect.disabled = false;
+                state.providers[cat].forEach(p => {
+                    provSelect.innerHTML += `<option value="${p}">${p}</option>`;
+                });
+            } else {
+                provSelect.disabled = true;
+            }
+        }
+
+        function payBill(e) {
+            e.preventDefault();
+            const cat = document.getElementById('bill-category').value;
+            const prov = document.getElementById('bill-provider').value;
+            const amt = parseFloat(document.getElementById('bill-amount').value);
+
+            if (amt > state.balance) {
+                showToast('Insufficient Balance for Bill Payment', 'error');
+                return;
+            }
+
+            state.balance -= amt;
+            state.transactions.unshift({
+                id: 'BILL-' + Math.floor(1000 + Math.random() * 9000),
+                date: new Date().toISOString().split('T')[0],
+                desc: `${cat.toUpperCase()} - ${prov}`,
+                type: 'Debit',
+                amount: amt,
+                status: 'Success'
+            });
+
+            showToast('Bill Payment Successful', 'success');
+            document.getElementById('bill-form').reset();
+            document.getElementById('bill-provider').disabled = true;
+            updateDashboard();
+        }
+
+        // --- SECTION 7: PROFILE LOGIC ---
+        function saveProfile() {
+            const name = document.getElementById('profile-name').value;
+            if (name.length < 3) {
+                showToast('Name must be at least 3 characters', 'error');
+                return;
+            }
+            state.user.name = name;
+            document.getElementById('user-display-name').innerText = name;
+            document.getElementById('account-holder').innerText = name;
+            showToast('Profile Updated Successfully', 'success');
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            const curr = document.getElementById('cp-current').value;
+            const newP = document.getElementById('cp-new').value;
+            const conf = document.getElementById('cp-confirm').value;
+
+            if (curr !== state.user.password) {
+                showToast('Current password is incorrect', 'error');
+                return;
+            }
+            if (newP !== conf) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+
+            state.user.password = newP;
+            showToast('Password Changed Successfully', 'success');
+            e.target.reset();
+        }
+
+        // --- SECTION 8 & 9: SECURITY & BROWSER INTERACTIONS ---
+        function startSessionTimer() {
+            let timeLeft = state.sessionTimeout;
+            const display = document.getElementById('session-timer');
+            
+            state.sessionTimer = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                const s = (timeLeft % 60).toString().padStart(2, '0');
+                display.innerText = `Session: ${m}:${s}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(state.sessionTimer);
+                    alert('Session expired due to inactivity.');
+                    logout();
+                }
+            }, 1000);
+            
+            // Reset timer on activity
+            ['click', 'mousemove', 'keypress'].forEach(evt => {
+                document.addEventListener(evt, () => { timeLeft = state.sessionTimeout; });
+            });
+        }
+
+        function triggerNativeAlert() {
+            alert('This is a native browser alert for testing.');
+        }
+
+        function triggerNativeConfirm() {
+            const result = confirm('Do you confirm this action?');
+            showToast(result ? 'You clicked OK' : 'You clicked Cancel', result ? 'success' : 'error');
+        }
+
+        function triggerNativePrompt() {
+            const name = prompt('Please enter your name:', 'Nagarju');
+            if (name) showToast(`Hello, ${name}`, 'success');
+        }
+
+        function handleFileUpload(input) {
+            if (input.files && input.files[0]) {
+                showToast(`File Selected: ${input.files[0].name}`, 'success');
+            }
+        }
+
+        function downloadStatement() {
+            // Simulate Download
+            const element = document.createElement('a');
+            const file = new Blob(['Statement for Account ' + state.accountNumber], {type: 'text/plain'});
+            element.href = URL.createObjectURL(file);
+            element.download = "Statement.txt";
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            showToast('Download started...', 'success');
+        }
+
+        // --- SECTION 10: ADVANCED SCENARIOS ---
+        function revealDelayedElement() {
+            const btn = document.querySelector('[data-testid="reveal-btn"]');
+            btn.disabled = true;
+            btn.innerText = 'Wait 3 seconds...';
+            
+            setTimeout(() => {
+                const el = document.getElementById('delayed-element');
+                el.classList.remove('hidden');
+                document.getElementById('dynamic-id').innerText = 'DYN-' + Date.now();
+                btn.disabled = false;
+                btn.innerText = 'Show Delayed Element';
+            }, 3000);
+        }
+
+        // --- UTILS ---
+        // Indian Currency Formatting
+        function formatCurrency(num) {
+            // Logic to format number with Indian comma separation (e.g. 1,50,000.00)
+            const parts = num.toFixed(2).split(".");
+            let integerPart = parts[0];
+            const decimalPart = parts[1];
+            
+            // Insert commas for Indian system
+            const lastThree = integerPart.substring(integerPart.length - 3);
+            const otherNumbers = integerPart.substring(0, integerPart.length - 3);
+            
+            if (otherNumbers !== "") {
+                // Add commas every 2 digits for the remaining part
+                const formattedOther = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+                return '₹' + formattedOther + "," + lastThree + "." + decimalPart;
+            } else {
+                return '₹' + lastThree + "." + decimalPart;
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<strong>${type === 'success' ? '✓' : '⚠'}</strong> ${message}`;
+            toastContainer.appendChild(toast);
+            
+            // Auto remove
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Modal Logic
+        let modalCallback = null;
+        function openModal(title, body, onConfirm) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = body;
+            document.getElementById('modal-template').classList.remove('hidden');
+            modalCallback = onConfirm;
+        }
+
+        function closeModal() {
+            document.getElementById('modal-template').classList.add('hidden');
+            modalCallback = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (modalCallback) modalCallback();
+            closeModal();
+        });
+
+    </script>
+</body>
+</html>
